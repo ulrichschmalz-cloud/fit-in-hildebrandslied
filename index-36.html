@@ -1,0 +1,4081 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wêwurt skihit – Das Hildebrandslied-Spiel</title>
+<meta name="description" content="Lernspiel in sieben Levels zum althochdeutschen Hildebrandslied">
+<meta name="author" content="Ulrich Schmalz, StD">
+<style>
+:root{
+  --tinte:#1b2522; --perg:#e6e4d6; --perg2:#f4f3ea; --linie:#b9b8a4;
+  --gruen:#2f6b5e; --mennige:#a93a22; --ring:#c99a2e; --ringh:#e9c66a; --grau:#59635d;
+  --serif:Cardo,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--perg);color:var(--tinte);font:17px/1.6 var(--serif)}
+button,input,select{font:600 15px/1.3 var(--sans);color:inherit}
+a{color:var(--gruen)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+main:focus{outline:none}
+header.top{background:var(--tinte);color:var(--perg2);position:sticky;top:0;z-index:5}
+.top .in{max-width:1100px;margin:0 auto;padding:.5rem 1rem;display:flex;gap:.2rem 1rem;align-items:center;flex-wrap:wrap}
+.top a.logo{color:var(--perg2);text-decoration:none;font:italic 700 1.2rem var(--serif);margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 .9rem}
+.top nav a{color:#cfd6cf;text-decoration:none;font:500 14px var(--sans);padding:.35rem 0}
+.top nav a:hover{color:var(--ringh);text-decoration:underline}
+.stand{max-width:1100px;margin:0 auto;padding:0 1rem .5rem;display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;font:500 13.5px var(--sans);color:#dfe3da}
+.stand:empty{display:none}
+.stand b{color:var(--ringh)}
+main{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.2rem 0 .6rem}
+h2{font-size:1.55rem;margin:1.6rem 0 .6rem}
+h3{font-size:1.2rem;margin:.1rem 0 .6rem}
+main>p{max-width:72ch}
+.lang{font-style:italic}
+.btn{background:var(--tinte);color:var(--perg2);border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer;
+  text-decoration:none;display:inline-block;font:600 15px/1.3 var(--sans)}
+.btn:hover{background:var(--gruen)}
+.btn.leise{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--tinte)}
+.btn.leise:hover{background:var(--perg2)}
+.reihe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.held{background:var(--tinte);color:var(--perg2);border-radius:6px;overflow:hidden}
+.held svg{display:block;width:100%;height:auto}
+.held .txt{padding:1.2rem 1.4rem 1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem}
+.held .btn{background:var(--ring);color:var(--tinte)}
+.held .btn:hover{background:var(--ringh)}
+.held .btn.leise{background:transparent;color:var(--perg2);box-shadow:inset 0 0 0 1.5px var(--perg2)}
+.held p{margin:.3rem 0 .8rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin:1rem 0}
+.fig{background:var(--perg2);border:1.5px solid var(--linie);border-radius:6px;padding:1rem;text-align:left;cursor:pointer;
+  font:400 16px/1.5 var(--serif);display:flex;flex-direction:column;justify-content:flex-start;width:100%}
+.fig:hover{border-color:var(--tinte)}
+.fig[aria-pressed=true]{border-color:var(--mennige);box-shadow:inset 0 0 0 2px var(--mennige)}
+.fig .kopf{display:flex;gap:.8rem;align-items:center;margin-bottom:.5rem}
+.fig svg{width:52px;height:60px;flex:none}
+.fig b{font-size:1.2rem;display:block;line-height:1.2}
+.fig small{font:500 13px var(--sans);color:var(--grau)}
+.fig i{margin-top:.4rem}
+.karte{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.karte li{display:grid;grid-template-columns:52px 1fr auto;gap:1rem;align-items:center;background:var(--perg2);
+  border:1.5px solid var(--linie);border-radius:6px;padding:.7rem 1rem}
+.karte li.zu{background:transparent}
+.karte .nr{width:48px;height:56px}
+.karte p{margin:0;font-size:.95rem;color:var(--grau)}
+.karte b{font-size:1.15rem}
+.szene{background:var(--tinte);color:var(--perg2);padding:1.3rem 1.4rem;border-radius:6px}
+.szene .ort{font:500 14px var(--sans);color:var(--ringh);margin:0}
+.szene h1{margin:.2rem 0 .7rem}
+.szene p{max-width:66ch}
+.szene .ich{color:var(--ringh);font-style:italic}
+.szene a{color:var(--ringh)}
+.spalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:1.6rem;align-items:start}
+.spalt .szene h1{font-size:1.7rem}
+.auf{background:var(--perg2);border-radius:6px;padding:1.3rem 1.4rem;border:1.5px solid var(--linie)}
+.zahl{font:500 13.5px var(--sans);color:var(--grau);margin:0}
+.frage{font-size:1.2rem;line-height:1.4;margin:.4rem 0 1rem}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--linie);border-radius:5px;
+  padding:.7rem .9rem;margin:.5rem 0;cursor:pointer;font:400 16px/1.45 var(--serif)}
+.opt:hover:not([disabled]){border-color:var(--tinte)}
+.opt[aria-pressed=true]{border-color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--tinte)}
+.opt.ja{border-color:var(--gruen);background:#dcebe2}
+.opt.nein{border-color:var(--mennige);background:#f3dcd4}
+.opt.weg{text-decoration:line-through;color:var(--grau)}
+.opt[disabled]{cursor:default}
+.verse{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:1rem 0}
+.wort{background:#fff;border:1.5px solid var(--linie);border-radius:5px;padding:.45rem .7rem;font:400 1.25rem var(--serif);cursor:pointer}
+.wort[aria-pressed=true]{background:var(--ringh);border-color:var(--tinte)}
+.wort.ja{background:#bfdccd;border-color:var(--gruen)}
+.wort.nein{background:#f0cbbf;border-color:var(--mennige)}
+.zaesur{width:2rem;text-align:center;color:var(--mennige);font-size:1.6rem}
+.zeile{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:center;border-bottom:1px solid var(--linie);padding:.5rem .4rem}
+.zeile select{max-width:100%;padding:.5rem;border:1.5px solid var(--linie);border-radius:4px;background:#fff;font-weight:500}
+.zeile.m{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.zeile.m select{width:100%}
+.zeile.ja{background:#dcebe2}
+.zeile.nein{background:#f3dcd4}
+.pf{display:flex;gap:.3rem}
+.pf button{width:42px;height:42px;border:1.5px solid var(--linie);background:#fff;border-radius:4px;cursor:pointer}
+.pf button[disabled]{opacity:.35;cursor:default}
+input[type=text]{padding:.65rem .8rem;border:1.5px solid var(--tinte);border-radius:4px;background:#fff;font:400 1.1rem var(--serif);width:100%}
+.halb{display:grid;grid-template-columns:1fr 2rem 1fr;gap:.4rem;align-items:end}
+.erk{border-top:1.5px solid var(--linie);margin-top:1.1rem;padding-top:.9rem}
+.urteil{font:700 16px var(--sans);margin:0 0 .3rem}
+.urteil.gut{color:var(--gruen)}
+.urteil.schlecht{color:var(--mennige)}
+.wurtmeld{background:var(--mennige);color:#fff;border-radius:5px;padding:.8rem 1rem;margin:1rem 0}
+.wurtmeld p{margin:0}
+.trust{height:14px;background:#d3d2c2;border-radius:7px;overflow:hidden;margin:.4rem 0 1rem}
+.trust i{display:block;height:100%;background:var(--gruen);transition:width .4s}
+.werte{display:grid;gap:.6rem;max-width:520px}
+.werte div{display:grid;grid-template-columns:6rem 1fr 2.5rem;gap:.7rem;align-items:center;font:500 15px var(--sans)}
+.werte .bal{height:16px;background:#d3d2c2;border-radius:3px;overflow:hidden}
+.werte .bal i{display:block;height:100%;background:var(--ring)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1.2rem;background:var(--perg2);font-size:.97rem}
+caption{text-align:left;font-weight:700;padding:.3rem 0}
+th,td{border:1px solid var(--linie);padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:#d6d5c4;font:600 14px var(--sans)}
+.rollen{overflow-x:auto}
+.lied td:first-child{width:3rem;text-align:right;color:var(--grau);font:500 13px var(--sans)}
+.lied td{border-left:0;border-right:0}
+.lied .z{display:inline-block;width:1.6em}
+.quelle{list-style:none;padding:0}
+.quelle li{padding:.7rem 0;border-bottom:1px solid var(--linie);scroll-margin-top:110px}
+.quelle small{font:500 13px var(--sans);color:var(--grau)}
+.kfrage{max-width:640px;margin:1rem auto;background:var(--perg2);border-radius:8px;border:1.5px solid var(--linie);padding:1.4rem}
+.kopfz{color:#fff;border-radius:5px;padding:.4rem .8rem;display:flex;justify-content:space-between;font:600 15px var(--sans)}
+.kfrage .fr{font-size:1.35rem;line-height:1.4}
+.brett{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.brett section{background:var(--perg2);border:1.5px solid var(--linie);border-radius:6px;padding:1rem}
+.wuerfel{font:700 3.4rem/1 var(--sans);min-height:3.6rem;margin-bottom:.6rem}
+.faden{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:.5rem 0}
+.faden i{height:22px;background:#d3d2c2;border-radius:2px}
+.faden i.an{background:var(--mennige)}
+.team{display:grid;grid-template-columns:1fr auto auto auto;gap:.4rem;align-items:center;margin:.3rem 0}
+.team button{min-width:40px;height:40px;border:1.5px solid var(--linie);background:#fff;border-radius:4px;cursor:pointer}
+.team output{min-width:2rem;text-align:center;font:700 16px var(--sans)}
+footer{border-top:1.5px solid var(--linie);max-width:1100px;margin:0 auto;padding:1rem;font:500 14px var(--sans);color:var(--grau)}
+.gluck{font:italic 700 1.7rem var(--serif);color:var(--mennige)}
+@media(max-width:760px){
+ header.top{position:static}
+ .spalt,.held .txt,.halb{grid-template-columns:1fr}
+ .zaesur.h{display:none}
+ .karte li{grid-template-columns:48px 1fr}
+ .karte li .btn{grid-column:2;justify-self:start}
+ .zeile.m,.zeile.c{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header.top,.keindruck,footer{display:none}body{background:#fff}main{padding:0}.szene{background:#fff;color:#000;border:1px solid #000}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" lang="goh" href="#start">wêwurt skihit</a>
+<nav aria-label="Hauptmenü"><a href="#karte">Levels</a><a href="#text">Lied</a><a href="#woerter">Wörter</a><a href="#grammatik">Grammatik</a>
+<a href="#brett">Brettspiel</a><a href="#quellen">Quellen</a></nav></div>
+<div class="stand" id="stand"></div></header>
+<main id="main" tabindex="-1"></main>
+<footer>Ulrich Schmalz, StD · wêwurt skihit. Das Hildebrandslied. Ein Spiel zwischen zwei Heeren · Der Spielstand bleibt nur in diesem Browser.</footer>
+<script>
+const D =
+{
+"fig": [
+{
+"id": "hil",
+"name": "Hiltibrant",
+"rolle": "Der Heimkehrer",
+"lvl": 4,
+"art": "Figur des Liedes",
+"text": "Dreißig Jahre warst du fort. Du trägst Gold vom Herrn der Hunnen am Arm und die Rüstung eines Fremden. Im jungen Krieger vor dir erkennst du deinen Sohn.",
+"frage": "Was gilt mehr: der Ruf oder das Blut?"
+},
+{
+"id": "had",
+"name": "Hadubrant",
+"rolle": "Der Sohn",
+"lvl": 2,
+"art": "Figur des Liedes",
+"text": "Du bist ohne Vater und ohne Erbe aufgewachsen und trotzdem etwas geworden. Seeleute haben dir gesagt, dein Vater sei tot. Nun behauptet ein alter Mann in fremder Tracht etwas anderes.",
+"frage": "Wem darfst du glauben?"
+},
+{
+"id": "pru",
+"name": "Diu prût",
+"rolle": "Die Zurückgelassene",
+"lvl": 6,
+"art": "Figur des Liedes, dort ohne Namen",
+"text": "Das Lied hat für dich einen halben Vers: prut in bure. Deinen Namen nennt es nicht. Du hast das Kind großgezogen, das jetzt dort draußen steht.",
+"frage": "Wer erzählt die Geschichte derer, die bleiben?"
+},
+{
+"id": "mun",
+"name": "Bruoder Ruodger",
+"rolle": "Der Schreiber von Fulda",
+"lvl": 1,
+"art": "erfunden, historisch möglich",
+"text": "Um 830 sitzt du im Skriptorium. Zwei Außenseiten eines lateinischen Bibelbuchs sind leer geblieben. Dort sollst du ein Lied eintragen, das kein Gebet ist.",
+"frage": "Darf ein Mönch das bewahren?"
+},
+{
+"id": "sco",
+"name": "Adalwin",
+"rolle": "Der Sänger",
+"lvl": 3,
+"art": "erfunden, historisch möglich",
+"text": "Du bist scof, Dichter und Sänger. Du schreibst nichts auf, du kennst alles auswendig. Der Stab hält deine Verse zusammen wie der Nagel den Schild.",
+"frage": "Was geht verloren, wenn Gesang zu Schrift wird?"
+},
+{
+"id": "sah",
+"name": "Thiadhild",
+"rolle": "Die Getaufte aus Sachsen",
+"lvl": 5,
+"art": "erfunden, historisch möglich",
+"text": "Deine Großeltern opferten im Hain. Deine Eltern wurden unter Kaiser Karl getauft, freiwillig war das nicht. Du selbst betest zu Christus und kennst die alten Lieder noch.",
+"frage": "Wie viel Altes darf im Neuen stecken?"
+}
+],
+"lev": [
+{
+"n": 1,
+"kat": "Schrift",
+"titel": "Die leere Seite",
+"ahd": "giscrib",
+"ort": "Kloster Fulda, um 830",
+"szene": "Kerzenlicht, Kälte, der Geruch von Galläpfeln. Vor dir liegt ein lateinisches Bibelbuch, kaum eine Generation alt. Die äußeren Seiten sind leer. Zwei Schreiber werden sie füllen, und zwar mit einem Lied, das in kein Gebetbuch passt.",
+"fig": {
+"hil": "Du stehst als Stimme im Raum: Gleich wird dein Name zum ersten Mal geschrieben.",
+"had": "Du bist hier noch ein Name auf Pergament, das älter ist als die Tinte.",
+"pru": "Du hörst, wie sie dich diktieren: zwei Wörter, dann weiter im Text.",
+"mun": "Dein Rücken schmerzt. Abt Hrabanus Maurus leitet das Kloster, und du hast eine Vorlage vor dir, die du nicht ganz verstehst.",
+"sco": "Sie haben dich nicht gefragt. Du siehst, wie dein Lied still wird.",
+"sah": "Du bringst Pergament aus der Werkstatt. Lesen kannst du es nicht, aber den Klang kennst du."
+},
+"tasks": [
+{
+"t": "mc",
+"q": "Auf der Seite steht ein Zeichen, das fast wie ein p aussieht: ƿ. Welchen Laut gibt es wieder?",
+"o": [
+"w",
+"p",
+"th",
+"f"
+],
+"e": "ƿ heißt Wynn. Es stammt aus der Runenschrift und kam über angelsächsische Schreiber nach Fulda. Das Kloster war eine Gründung im Auftrag des Angelsachsen Bonifatius.",
+"x": 0,
+"h": "Denke an ƿiges ƿarne in Vers 59."
+},
+{
+"t": "text",
+"q": "Entziffere: ƿer ſin fater ƿari (Vers 9). Schreibe die vier Wörter in heutigen Buchstaben.",
+"a": [
+"wer sin fater wari",
+"hwer sin fater wari",
+"uuer sin fater uuari"
+],
+"e": "„wer sein Vater sei“. ſ ist das lange s, ƿ steht für w. In Ausgaben steht oft hwer, weil der Stabreim das alte h verlangt.",
+"h": "ƿ = w, ſ = s",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Welcher Text füllt das Buch, auf dessen Außenseiten das Lied eingetragen wurde?",
+"o": [
+"das Buch der Weisheit und Jesus Sirach",
+"die vier Evangelien",
+"Rechtstexte der Franken",
+"eine Sammlung germanischer Lieder"
+],
+"e": "Zwei biblische Weisheitsbücher auf Latein, geschrieben nach 800. Bei Jesus Sirach geht es auch darum, wie Kinder ihre Eltern ehren sollen (Kapitel 3). Ob das bei der Wahl der Seite eine Rolle spielte, wissen wir nicht.",
+"x": 0,
+"h": ""
+},
+{
+"t": "order",
+"q": "Die Irrfahrt der Handschrift: Bringe die Stationen in die richtige Reihenfolge.",
+"o": [
+"Das lateinische Bibelbuch wird geschrieben",
+"Zwei Schreiber tragen das Lied ein (um 830/840)",
+"Hessische Truppen bringen die Handschrift nach Kassel (um 1632)",
+"Die Brüder Grimm geben das Lied wissenschaftlich heraus (1812)",
+"Die Handschrift wird am Kriegsende gestohlen (1945)",
+"Das Buch kehrt zurück, das erste Blatt fehlt (1955)",
+"Auch das erste Blatt ist wieder in Kassel (1972)"
+],
+"e": "Beide Blätter liegen heute in der Universitätsbibliothek Kassel. Das erste Blatt wurde nach der Rückkehr getrennt gebunden.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Warum bricht das Lied mitten im Kampf ab? Welche Erklärung passt am besten zum Befund der Handschrift?",
+"o": [
+"Der Platz auf der Seite war zu Ende",
+"Der Abt ließ den Schluss ausradieren",
+"Die Brüder Grimm haben den Schluss verloren",
+"Das Lied hatte nie einen Schluss"
+],
+"e": "Der Text endet unten auf der letzten Seite. Ob der Schluss auf einem weiteren Blatt stand oder nie eingetragen wurde, bleibt offen.",
+"x": 0,
+"h": ""
+},
+{
+"t": "multi",
+"q": "Welche Beobachtungen sprechen dafür, dass die Schreiber eine schriftliche Vorlage abschrieben? Zwei Antworten sind richtig.",
+"o": [
+"Fehler, die beim Abschreiben entstehen, etwa doppelt gesetzte Wörter",
+"Lücken im Vers, die niemand auffüllte",
+"Das Lied reimt sich am Versende",
+"Der Text steht in einem Buch der Bibel"
+],
+"c": [
+0,
+1
+],
+"e": "Typische Abschreibefehler und unausgefüllte Lücken deuten auf eine ältere Vorlage. Sie ist nicht erhalten.",
+"x": 1
+},
+{
+"t": "decide",
+"q": "Bruder Ruodger zögert: Soll er das Heldenlied überhaupt eintragen? Rate ihm.",
+"o": [
+[
+"Schreib es auf. Was nicht geschrieben ist, verschwindet.",
+[
+1,
+1,
+-1
+],
+"Er taucht die Feder ein. Dein Rat rettet einen Text und bringt ihm eine Rüge ein."
+],
+[
+"Schreib es auf und nutze es: Es zeigt, wohin Ehre ohne Gnade führt.",
+[
+0,
+1,
+1
+],
+"Er schreibt und denkt dabei an die nächste Predigt. Auch heute vermuten manche Forscher einen solchen geistlichen Blick auf das Lied."
+],
+[
+"Lass es. Pergament gehört dem Wort Gottes.",
+[
+-1,
+-1,
+2
+],
+"Er legt die Feder weg. In dieser Welt hättest du jetzt kein Spiel. Ein anderer Bruder nimmt die Feder auf."
+]
+],
+"x": 0
+}
+]
+},
+{
+"n": 2,
+"kat": "Zunge",
+"titel": "Zwei Sprachen in einem Mund",
+"ahd": "zunga",
+"ort": "An der Sprachgrenze",
+"szene": "ik oder ih? dat oder daz? Das Lied spricht hochdeutsch und niederdeutsch zugleich, manchmal in einem Vers. So hat wohl nie ein Mensch geredet. Irgendwer hat dieses Lied in eine andere Mundart übertragen und ist dabei gestolpert.",
+"fig": {
+"hil": "Sechzig Halbjahre in der Fremde: Deine eigene Sprache klingt dir selbst nicht mehr ganz vertraut.",
+"had": "Du hörst sofort, dass der Alte nicht von hier ist. Oder bist du es, der seltsam klingt?",
+"pru": "Du hast Hadubrant das Sprechen beigebracht. Seine Wörter sind deine Wörter.",
+"mun": "Deine Vorlage kommt vermutlich aus dem Süden, dein Kloster hat enge Beziehungen nach Sachsen. Jedes Wort ist eine Entscheidung.",
+"sco": "Dir ist gleich, wie sie es schreiben. Es muss klingen.",
+"sah": "Endlich Laute, die du kennst: ik, dat, to. So hat deine Großmutter gesprochen."
+},
+"tasks": [
+{
+"t": "class",
+"q": "Sortiere die Formen: Welche zeigt die hochdeutsche Lautverschiebung, welche nicht?",
+"b": [
+"verschoben (hochdeutsch)",
+"unverschoben (niederdeutsch)"
+],
+"i": [
+[
+"ih",
+0
+],
+[
+"ik",
+1
+],
+[
+"dat",
+1
+],
+[
+"sih",
+0
+],
+[
+"werpan",
+1
+],
+[
+"riche",
+0
+],
+[
+"to",
+1
+],
+[
+"reccheo",
+0
+]
+],
+"e": "ik/ih, dat/daz, to/zuo, werpan/werfan: Im Süden wurden p, t, k zu Reibelauten oder Affrikaten. Im Englischen siehst du den alten Stand noch: that, to, warp.",
+"x": 0
+},
+{
+"t": "match",
+"q": "Ordne zu: althochdeutsches Wort und Bedeutung.",
+"p": [
+[
+"chind",
+"Kind"
+],
+[
+"barn",
+"Kind, Sohn"
+],
+[
+"degan",
+"Krieger, Gefolgsmann"
+],
+[
+"hiltia",
+"Kampf"
+],
+[
+"seolidante",
+"Seefahrer"
+],
+[
+"bauga",
+"Armringe"
+]
+],
+"e": "degan hat mit der Waffe Degen nichts zu tun. hiltia steckt auch im Namen Hiltibrant.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "heittu, huitte, luttilo, lettun: Warum fallen diese tt auf?",
+"o": [
+"Jemand hat hochdeutsches zz mechanisch durch tt ersetzt",
+"So sprach man im ältesten Althochdeutsch",
+"Es sind Verdopplungen wegen des Stabreims",
+"Die Brüder Grimm haben sie eingefügt"
+],
+"e": "Hochdeutsch heißt es heizzu, (h)wizze, luzzilo. Altsächsisch hätte man hētu und hwīte mit einfachem t erwartet. Die tt verraten also einen Umschreiber, der niederdeutsch wirken wollte. Das ist ein wichtiges Argument für eine hochdeutsche Vorlage.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "prut, pist, chuning, chud: Auf welchen Raum deuten p statt b und ch statt k?",
+"o": [
+"auf den oberdeutschen, vor allem bairischen Raum",
+"auf England",
+"auf Friesland",
+"auf das heutige Ruhrgebiet"
+],
+"e": "p für b und ch für k am Wortanfang sind oberdeutsch. Darum nimmt man meist eine bairische Zwischenstufe an.",
+"x": 0,
+"h": ""
+},
+{
+"t": "text",
+"q": "nëman ist ein starkes Verb der Klasse IV: ih nimu, ih nam, wir nāmum. Wie heißt „ich gab“ zu gëban (Klasse V)? Das Wort steht in Vers 34 als gap.",
+"a": [
+"gab",
+"ih gab",
+"gap",
+"ih gap"
+],
+"e": "gab. Das gap in Vers 34 zeigt wieder die oberdeutsche Schreibung am Wortende.",
+"h": "Der Ablaut ist noch derselbe wie heute.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Welche Form ist Genitiv Plural: helidos, degano, bauga, suertu?",
+"o": [
+"degano",
+"helidos",
+"bauga",
+"suertu"
+],
+"e": "sinero degano filu: ‚viele seiner Krieger‘. Die Endung -o kennzeichnet den Genitiv Plural. suertu ist Instrumental: ‚mit dem Schwert‘.",
+"x": 1,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Was bedeutet „ni waniu ih iu lib habbe“ (Vers 29)?",
+"o": [
+"Ich glaube nicht, dass er noch lebt.",
+"Ich will nicht, dass er lebt.",
+"Ich weiß, dass er am Leben ist.",
+"Ich habe euch nicht lieb."
+],
+"e": "wānen heißt ‚meinen, vermuten‘, lib ‚Leben‘. Hadubrant sagt vorsichtig, was er glaubt. In Vers 44 klingt es dann wie eine Gewissheit.",
+"x": 0,
+"h": ""
+},
+{
+"t": "decide",
+"q": "Du hörst jemanden, der deine Sprache falsch spricht und eine Behauptung aufstellt, die dein Leben ändert. Was tust du zuerst?",
+"o": [
+[
+"Ich achte auf den Inhalt, nicht auf den Akzent.",
+[
+0,
+2,
+0
+],
+"Der Klang wird leiser, die Frage lauter: Woher weiß er das?"
+],
+[
+"Ich halte Abstand. Wer fremd klingt, kann vieles behaupten.",
+[
+1,
+-1,
+0
+],
+"Sicher ist sicher. So entscheidet auch Hadubrant: Er nennt den Alten einen Hunnen."
+],
+[
+"Ich hole jemanden dazu, der beide Sprachen kann.",
+[
+0,
+1,
+1
+],
+"Ein Dolmetscher, ein Dritter. Genau der fehlt im ganzen Lied."
+]
+],
+"x": 0
+}
+]
+},
+{
+"n": 3,
+"kat": "Stab",
+"titel": "Der Stab trägt den Vers",
+"ahd": "stab",
+"ort": "Königshalle, Abend",
+"szene": "Kein Endreim, kein Silbenzählen. Betonte Wörter mit gleichem Anlaut binden zwei Halbverse zu einer Langzeile. Der erste betonte Anlaut nach der Pause ist der Hauptstab: Nach ihm richten sich die anderen. Alle Vokale staben miteinander.",
+"fig": {
+"hil": "Dein Vater hieß Heribrant, dein Sohn heißt Hadubrant. Eure Namen staben. Die Familie ist ein Vers.",
+"had": "Hadubrant, Hiltibrant, Heribrant: Du trägst den Beweis im Namen und erkennst ihn nicht.",
+"pru": "prut und bure staben, wenn man bair. prut als brut spricht. Sogar dein halber Vers hält Ordnung.",
+"mun": "Beim Abschreiben ging mancher Stab verloren. Du merkst es und lässt es stehen.",
+"sco": "Das ist dein Reich. Ein Schlag aufs Knie, eine Pause, und alle hören zu.",
+"sah": "So ist auch der Heliand gebaut, das Leben Jesu in deiner Sprache. Alte Form, neuer Herr."
+},
+"tasks": [
+{
+"t": "stab",
+"q": "Vers 3: Tippe die Wörter an, die den Stab tragen.",
+"w": [
+"Hiltibrant",
+"enti",
+"Hadubrant",
+"|",
+"untar",
+"heriun",
+"tuem"
+],
+"c": [
+0,
+2,
+5
+],
+"e": "H – H | H: der Musterfall. Der Hauptstab liegt auf heriun, dem ersten stark betonten Wort des Abverses.",
+"x": 0
+},
+{
+"t": "stab",
+"q": "Vers 6: Tippe die Wörter an, die den Stab tragen.",
+"w": [
+"helidos",
+"ubar",
+"hringa",
+"|",
+"do",
+"sie",
+"to",
+"dero",
+"hiltiu",
+"ritun"
+],
+"c": [
+0,
+2,
+8
+],
+"e": "helidos, hringa, hiltiu. Präpositionen wie ubar sind schwach betont und tragen keinen Stab.",
+"x": 0
+},
+{
+"t": "stab",
+"q": "Vers 13: Tippe die Wörter an, die den Stab tragen.",
+"w": [
+"chind",
+"in",
+"chunincriche",
+"|",
+"chud",
+"ist",
+"mir",
+"al",
+"irmindeot"
+],
+"c": [
+0,
+2,
+4
+],
+"e": "chind, chunincriche, chud: Hildebrand prahlt, dass er jede Familie kennt. Nur wer vor ihm steht, weiß er noch nicht.",
+"x": 0
+},
+{
+"t": "stab",
+"q": "Vers 43: Tippe die Wörter an, die den Stab tragen.",
+"w": [
+"westar",
+"ubar",
+"wentilseo",
+"|",
+"dat",
+"inan",
+"wic",
+"furnam"
+],
+"c": [
+0,
+2,
+6
+],
+"e": "westar, wentilseo, wic. Das Gerücht vom Tod des Vaters ist perfekt gebaut. Gut klingen heißt nicht wahr sein.",
+"x": 0
+},
+{
+"t": "stab",
+"q": "Vers 49: Tippe die Wörter an, die den Stab tragen.",
+"w": [
+"welaga",
+"nu",
+"waltant",
+"got",
+"|",
+"wewurt",
+"skihit"
+],
+"c": [
+0,
+2,
+5
+],
+"e": "welaga, waltant, wewurt: Klage, Gott und Unheil hängen an einem einzigen Laut. („quad Hiltibrant“ steht außerhalb des Verses.)",
+"x": 0
+},
+{
+"t": "stab",
+"q": "Vers 55: Tippe die Wörter an, die den Stab tragen.",
+"w": [
+"doh",
+"maht",
+"du",
+"nu",
+"aodlihho",
+"|",
+"ibu",
+"dir",
+"din",
+"ellen",
+"taoc"
+],
+"c": [
+4,
+9
+],
+"e": "aodlihho und ellen: Verschiedene Vokale staben miteinander. ibu ist Konjunktion und unbetont.",
+"x": 1
+},
+{
+"t": "mc",
+"q": "Welche Anlaute dürfen nur mit sich selbst staben, also zum Beispiel nicht mit einfachem s?",
+"o": [
+"sp, st, sk",
+"h, w, m",
+"alle Vokale",
+"b, d, g"
+],
+"e": "Prüfe Vers 64: scarpen scurim, sciltim. stont stabt hier nicht mit, es beginnt mit st.",
+"x": 1,
+"h": ""
+},
+{
+"t": "compose",
+"x": 0,
+"q": "Verswerkstatt: Baue eine eigene Langzeile auf Neuhochdeutsch. Zwei Stäbe im Anvers, mindestens einer im Abvers. Das Spiel prüft die Anlaute, ob der Vers gut ist, entscheidet deine Gruppe.",
+"e": "Beispiel: Halte die Hand hin, | bevor das Herz schweigt."
+}
+]
+},
+{
+"n": 4,
+"kat": "Rede",
+"titel": "Untar heriun tuem",
+"ahd": "wort",
+"ort": "Zwischen zwei Heeren",
+"szene": "Links ein Heer, rechts ein Heer, dazwischen zwei Männer. Alle hören zu. Was hier gesagt wird, kann keiner mehr zurücknehmen. Von 68 Versen sind die meisten Rede. Der Kampf beginnt mit Sätzen.",
+"fig": {
+"hil": "Du fragst zuerst, denn du bist der Ältere. Das ist dein Recht, und es wird dein Fehler.",
+"had": "Der Alte fragt nach deinem Vater. Hinter dir stehen Männer, die sehen wollen, ob du zögerst.",
+"pru": "Du bist nicht dabei. Niemand ist auf die Idee gekommen, dich zu fragen, und du hättest es klären können.",
+"mun": "Du schreibst eine Rede nach der anderen ab und wartest darauf, dass einer von beiden absteigt.",
+"sco": "An dieser Stelle wird es in jeder Halle still.",
+"sah": "Du kennst das: Jemand kommt mit Geschenken und mit Waffen zugleich."
+},
+"tasks": [
+{
+"t": "order",
+"q": "Bringe den Wortwechsel in die Reihenfolge der Handschrift.",
+"o": [
+"Hildebrand fragt nach dem Vater des anderen",
+"Hadubrand erzählt von dem Vater, der nach Osten floh",
+"Hildebrand ruft Gott an und deutet die Verwandtschaft an",
+"Hildebrand reicht goldene Armringe",
+"Hadubrand nennt ihn einen listigen alten Hunnen",
+"Hildebrand beklagt sein Schicksal",
+"Hildebrand nimmt den Kampf an"
+],
+"e": "Achte auf die dritte Station: Hildebrand sagt nicht „Ich bin dein Vater“. Er sagt, dass der andere noch nie mit einem so nahen Verwandten zu tun hatte.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Hildebrand bietet Ringe „bi huldi“ an. Wie versteht Hadubrand die Geste?",
+"o": [
+"als Köder eines Fremden, der ihn überlisten will",
+"als Zeichen väterlicher Zuneigung",
+"als Lohn für einen Sieg",
+"als Bezahlung für freies Geleit"
+],
+"e": "Beide sehen dieselben Ringe. Für den einen sind sie Huld, für den anderen List. Goldene Ringe vom Hunnenkönig machen Hildebrand in den Augen des Sohnes erst recht verdächtig.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "„mit geru scal man geba infahan“ (V. 37): Welche Art Satz ist das?",
+"o": [
+"eine sprichworthafte Regel, die den Streit verschärft",
+"eine höfliche Ablehnung",
+"ein Gebet",
+"eine Frage nach der Herkunft der Ringe"
+],
+"e": "Hadubrand beruft sich auf Kriegersitte. Wer eine Regel zitiert, muss nicht mehr über den Einzelfall nachdenken.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Wie lange war Hildebrand fort, wenn er von „sumaro enti wintro sehstic“ spricht?",
+"o": [
+"dreißig Jahre",
+"sechzig Jahre",
+"sechs Jahre",
+"zwanzig Jahre"
+],
+"e": "Sommer und Winter werden getrennt gezählt: sechzig Halbjahre.",
+"x": 0,
+"h": ""
+},
+{
+"t": "multi",
+"q": "Worauf stützt Hadubrand seine Überzeugung, dass sein Vater tot ist? Zwei Antworten sind richtig.",
+"o": [
+"auf Berichte alter Leute und von Seefahrern",
+"auf die Vermutung, ein so kampflustiger Mann könne nicht mehr leben",
+"auf eine Botschaft Dietrichs",
+"auf ein Grab, das er gesehen hat"
+],
+"c": [
+0,
+1
+],
+"e": "Es sind Hörensagen (V. 15 f., 42 f.) und eine Schlussfolgerung (V. 27–29). Eigene Anschauung hat er nicht.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Vers 58 f.: Warum kämpft Hildebrand am Ende?",
+"o": [
+"Wer den Kampf jetzt verweigert, gilt vor beiden Heeren als Feigling",
+"Er will die Rüstung des Sohnes besitzen",
+"Dietrich hat es ihm befohlen",
+"Er erkennt, dass Hadubrand nicht sein Sohn ist"
+],
+"e": "der si doh nu argosto: ‚Der wäre nun der Feigste‘. Mit dem Vorwurf der Feigheit war die Ehre eines Kriegers zerstört. Er weiß also, was er tut, und tut es trotzdem.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Wer spricht die Verse 46–48 („Wohl sehe ich an deiner Rüstung …“)?",
+"o": [
+"In der Handschrift Hildebrand; viele Forscher geben sie Hadubrand",
+"eindeutig Hadubrand, so steht es in der Handschrift",
+"der Erzähler",
+"ein Bote aus dem Heer"
+],
+"e": "Spricht Hadubrand, dann zweifelt er: Dieser Alte ist zu gut gerüstet für einen Verbannten. Spricht Hildebrand, dann stellt er fest, dass sein Sohn es gut getroffen hat. Beide Lesarten sind spannend, sie ergeben zwei verschiedene Söhne.",
+"x": 1,
+"h": ""
+},
+{
+"t": "decide",
+"q": "Du darfst an einer einzigen Stelle eingreifen. Wo?",
+"o": [
+[
+"Bei Vers 30: Hildebrand soll seinen Namen sagen und Zeichen nennen, die nur der Vater kennt.",
+[
+-1,
+2,
+0
+],
+"Ein Name, eine Narbe, ein Lied von früher. Es hätte reichen können. Es hätte ihn aber auch vor allen bloßgestellt."
+],
+[
+"Bei Vers 33: Die Ringe erst wegstecken, dann die Waffe senken.",
+[
+0,
+1,
+1
+],
+"Keine Gabe unter Waffen. Die Geste verliert ihren doppelten Boden."
+],
+[
+"Nirgends. Wer hier steht, hat keine Wahl mehr.",
+[
+2,
+-1,
+0
+],
+"So denkt das Lied, oder zumindest Hildebrand. Ob das stimmt, ist die eigentliche Frage."
+]
+],
+"x": 0
+}
+]
+},
+{
+"n": 5,
+"kat": "Glaube",
+"titel": "Waltant got",
+"ahd": "gilouba",
+"ort": "Taufstein, Gericht, Schlachtfeld",
+"szene": "Der Glaube steht in dieser Zeit nicht neben dem Leben, er ordnet es: den Kalender, das Essen, den Eid, den Krieg, die Schrift. Und er ist jung. In vielen Familien erinnert sich noch jemand an andere Götter.",
+"fig": {
+"hil": "Du rufst Gott an, zweimal. Er antwortet nicht. Trotzdem rufst du.",
+"had": "Von Gott redest du kein einziges Mal. Fällt das außer dir jemandem auf?",
+"pru": "In der Kirche hörst du, dass du für deinen Mann beten sollst. Ob für einen Lebenden oder einen Toten, weiß auch der Priester nicht.",
+"mun": "Morgens singst du Psalmen, danach schreibst du von Blutrache unter Verwandten. In dir geht das beides zusammen, irgendwie.",
+"sco": "Am Königshof zahlt man für deine Lieder, von der Kanzel wird vor ihnen gewarnt.",
+"sah": "Hier geht es um dich. Du hast bei der Taufe geantwortet, was man dir vorsprach."
+},
+"tasks": [
+{
+"t": "mc",
+"q": "Im altsächsischen Taufgelöbnis (Ende 8. Jh.) muss der Täufling auch Thunaer, Uuoden und Saxnote absagen. Was verrät das?",
+"o": [
+"Die Kirche nahm die alten Götter als Mächte ernst, die man eigens verleugnen musste",
+"Die Sachsen kannten diese Götter gar nicht",
+"Die Götter durften neben Christus weiter verehrt werden",
+"Das Gelöbnis war ein Scherz der Schreiber"
+],
+"e": "Wer jemanden ausdrücklich absagen lässt, setzt voraus, dass er noch etwas bedeutet. Donar, Wodan und Saxnot werden im selben Atemzug mit dem Teufel genannt.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Um 797 fragt der Gelehrte Alkuin in einem Brief: „Quid Hinieldus cum Christo?“ (Was hat Ingeld mit Christus zu tun?) Worum geht es ihm?",
+"o": [
+"Geistliche sollen beim Essen Gottes Wort hören, nicht Heldenlieder",
+"Ein König namens Ingeld soll getauft werden",
+"Heldenlieder sollen ins Lateinische übersetzt werden",
+"Christus soll in Heldenliedern vorkommen"
+],
+"e": "Verbieten muss man nur, was es gibt: Der Brief belegt, dass Heldenlieder auch unter Geistlichen beliebt waren. Das Hildebrandslied in einem Bibelbuch passt genau in diese Spannung.",
+"x": 0,
+"h": ""
+},
+{
+"t": "class",
+"q": "Wie eng war Religion mit dem Alltag verbunden? Ordne die Zeugnisse dem Lebensbereich zu.",
+"b": [
+"Recht und Zwang",
+"Zeit und Alltag",
+"Bildung und Schrift"
+],
+"i": [
+[
+"Wer die Taufe verweigert, soll sterben (Gesetz Karls für Sachsen)",
+0
+],
+[
+"Am Sonntag ruht die Feldarbeit",
+1
+],
+[
+"Klöster sollen Schulen einrichten",
+2
+],
+[
+"Der Reinigungseid wird auf Reliquien geschworen",
+0
+],
+[
+"In der Fastenzeit isst man kein Fleisch",
+1
+],
+[
+"Lesen und Schreiben lernt man fast nur bei Geistlichen",
+2
+]
+],
+"e": "Das Sachsengesetz (Capitulatio de partibus Saxoniae, um 782/785) bedroht sogar den Fleischgenuss in der Fastenzeit mit dem Tod, wenn er aus Verachtung des Christentums geschieht. Schulen und Sonntagsruhe fordert Karls Admonitio generalis von 789.",
+"x": 0
+},
+{
+"t": "match",
+"q": "Alte Wörter, neuer Sinn: Was wurde im christlichen Gebrauch daraus?",
+"p": [
+[
+"truhtin: Herr eines Gefolges",
+"Gott, der Herr"
+],
+[
+"huldi: Gunst des Gefolgsherrn",
+"Gnade Gottes"
+],
+[
+"buoza: Besserung, Ausgleich eines Schadens",
+"Buße für Sünden"
+],
+[
+"hella: verborgenes Totenreich",
+"Ort der Verdammten"
+]
+],
+"e": "Im Lied ist truhtin noch der Herr der Hunnen, und huldi ist eine Sache unter Kriegern. Die Missionare nahmen diese Wörter und füllten sie neu. So blieb das Gefolgschaftsdenken im Gottesbild erhalten.",
+"x": 0
+},
+{
+"t": "class",
+"q": "Wie christlich ist das Lied? Sortiere die Belege.",
+"b": [
+"eher christlich lesbar",
+"eher heroisch, vorchristlich",
+"umstritten"
+],
+"i": [
+[
+"waltant got (V. 49): im Heliand Formel für Gott",
+0
+],
+[
+"got ... obana ab hevane (V. 30): Gott im Himmel",
+0
+],
+[
+"Der Ruf vor den Heeren zählt mehr als der Sohn",
+1
+],
+[
+"Niemand spricht von Vergebung oder Gebet um Rettung",
+1
+],
+[
+"irmingot (V. 30)",
+2
+],
+[
+"wewurt (V. 49): Schicksal oder göttlich gelenktes Unheil?",
+2
+]
+],
+"e": "Über die Einordnung wird bis heute gestritten. Eine saubere Lösung gibt es nicht, und das passt zu einer Gesellschaft im Umbruch.",
+"x": 1
+},
+{
+"t": "mc",
+"q": "Karl der Große ließ laut Einhard alte Lieder aufschreiben. Wie nennt Einhard sie?",
+"o": [
+"barbara et antiquissima carmina",
+"carmina burana",
+"evangelium barbarorum",
+"leges barbarorum"
+],
+"e": "‚Volkssprachliche und uralte Lieder‘ (Vita Karoli, Kap. 29). Die Sammlung ist verloren. Karls Sohn Ludwig der Fromme soll solche Dichtung verachtet haben, so berichtet es Thegan.",
+"x": 0,
+"h": ""
+},
+{
+"t": "decide",
+"q": "Thiadhild soll ihrem Kind ein Schlaflied singen. Sie kennt nur Lieder, in denen die alten Götter vorkommen. Was rätst du ihr?",
+"o": [
+[
+"Sing das alte Lied und setze Christus an die Stelle der Götter.",
+[
+0,
+1,
+1
+],
+"So hat Mission oft funktioniert. Die Melodie bleibt, der Name wechselt."
+],
+[
+"Sing es, wie es war. Es gehört zu deiner Familie.",
+[
+0,
+2,
+-1
+],
+"Das Kind schläft ein. Du hoffst, dass die Nachbarin nichts gehört hat."
+],
+[
+"Lerne ein neues Lied. Ein Bruch muss ein Bruch sein.",
+[
+1,
+-1,
+2
+],
+"Klar und eindeutig. Ein Lied weniger auf der Welt."
+]
+],
+"x": 0
+}
+]
+},
+{
+"n": 6,
+"kat": "Rede",
+"titel": "Das fehlende Blatt",
+"ahd": "enti",
+"ort": "Am Rand der Seite",
+"szene": "giwigan miti wabnum, dann nichts mehr. Seit zwölfhundert Jahren fehlt der Schluss. In anderen Ländern und Zeiten hat man die Geschichte vom Kampf zwischen Vater und Sohn zu Ende erzählt, aber nicht überall gleich.",
+"fig": {
+"hil": "Du weißt, wie es ausging. Du sagst es nicht.",
+"had": "Vielleicht bist du seit zwölfhundert Jahren tot. Vielleicht reitest du gerade nach Hause.",
+"pru": "Dein Level. In der späten Ballade kommen beide an deinen Tisch, und du hast endlich einen Namen: Ute.",
+"mun": "Du drehst das Blatt um. Es gibt kein weiteres.",
+"sco": "Du hast drei Schlüsse im Kopf und wählst nach Publikum.",
+"sah": "Deine Großmutter kannte einen anderen Schluss. Du hättest ihn aufschreiben lassen sollen."
+},
+"tasks": [
+{
+"t": "match",
+"q": "Wie geht es anderswo aus?",
+"p": [
+[
+"Hildebrands Sterbelied (altnordisch, in der Ásmundar saga)",
+"Der Vater beklagt, dass er den eigenen Sohn erschlagen hat"
+],
+[
+"Jüngeres Hildebrandslied (Ballade, seit dem 15. Jh. überliefert)",
+"Vater und Sohn erkennen sich und reiten heim"
+],
+[
+"Firdausi: Schahname (um 1000)",
+"Rostam tötet Sohrab und erkennt ihn am Armreif"
+],
+[
+"Irische Sage von Cú Chulainn",
+"Der Vater tötet Connla, seinen einzigen Sohn"
+]
+],
+"e": "Bei Firdausi ist der Armreif ein Erkennungszeichen, das zu spät gesehen wird. Im Hildebrandslied werden Ringe offen angeboten und nicht verstanden.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Warum halten die meisten Forscher den Tod Hadubrands für den ursprünglichen Schluss?",
+"o": [
+"Die Klage Hildebrands läuft darauf zu, und das altnordische Sterbelied erzählt es so",
+"Es steht in lateinischer Sprache am Rand der Handschrift",
+"Die Brüder Grimm haben den Schluss gefunden",
+"Die Ballade des 15. Jahrhunderts erzählt es so"
+],
+"e": "Es ist ein Schluss aus Indizien, kein Beweis. Die Ballade erzählt gerade das Gegenteil.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Warum endet die Geschichte im Spätmittelalter gut? Welche Deutung passt am besten zum Befund?",
+"o": [
+"Das Interesse verschob sich von der Kriegerehre zu Familie und glücklicher Heimkehr",
+"Die Kirche verbot traurige Lieder",
+"Der Kampf war inzwischen gesetzlich verboten",
+"Der Dichter hatte die alte Handschrift vor sich und korrigierte sie"
+],
+"e": "Der Balladendichter kannte das althochdeutsche Lied offenbar nicht. Jede Zeit erzählt den Schluss, den sie braucht.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Der historische Theoderich eroberte Italien 489–493 und tötete Odoaker selbst. Was macht die Sage daraus?",
+"o": [
+"Dietrich wird zum Vertriebenen, der vor Otacher fliehen muss",
+"Dietrich wird zum Heiligen",
+"Otacher wird zum Hunnenkönig",
+"Beide regieren gemeinsam in Bern"
+],
+"e": "Aus dem Eroberer wird ein Opfer. Heldensage bewahrt Namen, dreht aber oft Rolle und Schuld um. Bern ist übrigens Verona.",
+"x": 1,
+"h": ""
+},
+{
+"t": "multi",
+"q": "Welche Mittel würdest du bei einem rekonstruierten Schluss brauchen, damit er zum Lied passt? Drei Antworten sind richtig.",
+"o": [
+"Stabreim in Langzeilen",
+"Rede statt langer Erklärungen",
+"knappe Bilder von Waffen und Rüstung",
+"Endreim und Strophen",
+"ein Erzähler, der die Gefühle ausführlich erläutert"
+],
+"c": [
+0,
+1,
+2
+],
+"e": "Genau so baust du gleich in der Schreibaufgabe des Handbuchs (Station 6) deinen eigenen Schluss.",
+"x": 0
+},
+{
+"t": "decide",
+"q": "Du bist der letzte Mensch, der den Schluss kennt. Welchen lässt du aufschreiben?",
+"o": [
+[
+"Der Vater tötet den Sohn. Es soll wehtun.",
+[
+2,
+-1,
+0
+],
+"Das Lied bleibt eine Warnung oder ein Denkmal. Welches von beiden, entscheiden die Hörer."
+],
+[
+"Sie erkennen sich. Es muss möglich sein.",
+[
+-1,
+2,
+1
+],
+"Sechshundert Jahre später werden viele Menschen genau diese Fassung singen."
+],
+[
+"Lass die Seite leer. Jeder soll es selbst zu Ende denken.",
+[
+0,
+1,
+0
+],
+"Ein offenes Blatt. Es hat mehr Leser beschäftigt als jeder Schluss."
+]
+],
+"x": 0
+}
+]
+},
+{
+"n": 7,
+"kat": "Hiutu",
+"titel": "Hiutu",
+"ahd": "hiutu",
+"ort": "Heute",
+"szene": "hiutu steht in Vers 61: ‚heute‘ soll sich entscheiden, wer die Rüstung verliert. Zwei bewaffnete Seiten, ein Gerücht, eine Geste, die falsch ankommt, und Zuschauer auf beiden Seiten. Das Lied ist alt. Die Lage ist es nicht.",
+"fig": {
+"hil": "Heimkehrer gibt es immer noch. Manche finden niemanden mehr, der sie erkennt.",
+"had": "Du hast deine Nachricht von Seeleuten. Andere haben sie vom Telefon.",
+"pru": "Du liest die Zeitung und zählst, wie oft die, die zu Hause sind, einen Namen bekommen.",
+"mun": "Du würdest heute sehen, dass niemand fragt, wer eine Seite geschrieben hat.",
+"sco": "Lieder machen noch immer Helden. Du weißt, wie leicht das geht.",
+"sah": "Zwischen zwei Welten aufgewachsen: Das ist kein Schicksal aus dem 9. Jahrhundert."
+},
+"tasks": [
+{
+"t": "class",
+"q": "Quellenprüfung: Wie belastbar sind die Aussagen im Lied?",
+"b": [
+"selbst gesehen oder erlebt",
+"vom Hörensagen",
+"reine Schlussfolgerung"
+],
+"i": [
+[
+"Hildebrand: Ich war sechzig Sommer und Winter außer Landes.",
+0
+],
+[
+"Hadubrand: Alte Leute sagten mir, wie mein Vater hieß.",
+1
+],
+[
+"Hadubrand: Seefahrer sagten mir, er sei gefallen.",
+1
+],
+[
+"Hadubrand: Wer so gern kämpft, lebt nicht mehr.",
+2
+],
+[
+"Hadubrand: Du bist so alt, also musst du hinterlistig sein.",
+2
+]
+],
+"e": "Der tödliche Satz „tot ist Hiltibrant“ beruht auf dem Bericht Unbekannter. Drei Fragen helfen damals wie heute: Wer sagt das? Woher weiß er es? Wer hat etwas davon?",
+"x": 0
+},
+{
+"t": "trust",
+"x": 0,
+"q": "Das zweite Gespräch: Du sprichst für Hildebrand. Fünf Züge, um Vertrauen aufzubauen, bevor die Speere fliegen.",
+"r": [
+[
+"„Wer bist du, Alter? Rede schnell, meine Männer frieren.“",
+[
+[
+"„Sag mir erst, wer dein Vater ist.“",
+0,
+"So beginnt es im Lied. Die Frage klingt nach Verhör."
+],
+[
+"„Ich bin Hildebrand, Heribrands Sohn. Ich suche meine Familie.“",
+2,
+"Wer sich zuerst zeigt, gibt etwas aus der Hand. Das wirkt."
+],
+[
+"„Einer, der schon kämpfte, als du noch nicht geboren warst.“",
+-1,
+"Stimmt und hilft nicht."
+]
+]
+],
+[
+"„Hildebrand ist tot. Das haben mir Seefahrer gesagt.“",
+[
+[
+"„Dann lügen deine Seefahrer!“",
+-1,
+"Er muss jetzt seine Gewährsleute verteidigen."
+],
+[
+"„Was genau haben sie gesehen? Und wann?“",
+2,
+"Du greifst nicht ihn an, sondern prüfst mit ihm die Nachricht."
+],
+[
+"„Der waltende Gott weiß, dass ich lebe.“",
+0,
+"Für dich ein Beweis, für ihn ein Satz."
+]
+]
+],
+[
+"„Du trägst Hunnengold. Du bist ein Spion.“",
+[
+[
+"„Nimm die Ringe, dann glaubst du mir.“",
+-1,
+"Der Köder-Verdacht ist damit bestätigt."
+],
+[
+"„Ich verstehe, dass das verdächtig aussieht. Ich lege die Ringe und den Speer hier ab.“",
+2,
+"Du erkennst seine Sicht an und verringerst die Gefahr."
+],
+[
+"„Beim König der Hunnen gab es wenigstens Dank.“",
+-1,
+"Die Heere lachen. Er nicht."
+]
+]
+],
+[
+"„Beweise es. Hier hören alle zu.“",
+[
+[
+"„Deine Mutter lebt. Frag sie, welches Lied ich dir gesungen habe.“",
+2,
+"Eine dritte Person, die es wissen kann. Endlich kommt die Frau aus dem bur ins Spiel."
+],
+[
+"„Ein Vater muss sich nicht beweisen.“",
+-1,
+"Autorität ohne Beziehung. Dreißig Jahre zu spät."
+],
+[
+"„Sieh dir meine Rüstung an.“",
+0,
+"Sie beweist nur, dass du einen reichen Herrn hattest."
+]
+]
+],
+[
+"Hinter euch ruft jemand: „Feigling!“ Ihr hört es beide.",
+[
+[
+"„Lass sie rufen. Drei Tage Waffenruhe, dann reden wir ohne Zuschauer.“",
+2,
+"Zeit gewinnen, Publikum loswerden. Das ist fast die ganze Kunst der Vermittlung."
+],
+[
+"„Wer war das?“",
+0,
+"Jetzt geht es wieder um den Ruf."
+],
+[
+"„Der wäre nun der Feigste, der dir den Kampf verweigert.“",
+-2,
+"Vers 58. Du kennst die Stelle."
+]
+]
+]
+],
+"e": "Von Hildebrands echten Zügen steht hier fast alles auf null oder darunter. Er meint es gut, aber niemand kann es sehen."
+},
+{
+"t": "match",
+"q": "Verbinde das Motiv des Liedes mit einer Frage an die Gegenwart.",
+"p": [
+[
+"Der Kampf vor zwei Heeren",
+"Was macht ein zuschauendes Publikum aus einem Streit?"
+],
+[
+"Die Nachricht der Seefahrer",
+"Wie prüfen wir Berichte aus Kriegsgebieten?"
+],
+[
+"Der Vorwurf der Feigheit",
+"Wer legt fest, was als ehrenhaft gilt?"
+],
+[
+"prut in bure, barn unwahsan",
+"Was geschieht mit Familien, die der Krieg trennt?"
+],
+[
+"Das Taufgelöbnis",
+"Wo wird Glaube heute zu Zugehörigkeit oder Zwang?"
+]
+],
+"e": "Vergleichen heißt nicht gleichsetzen. Halte bei jeder Verbindung auch fest, was damals anders war.",
+"x": 0
+},
+{
+"t": "mc",
+"q": "Welche Aussage über Religion und Gewalt lässt sich aus den Quellen des Spiels begründen?",
+"o": [
+"Religion konnte Gewalt rechtfertigen und sie ebenso begrenzen, je nachdem, wer sie auslegte",
+"Religion war im Frühmittelalter immer die Ursache von Gewalt",
+"Religion spielte für Krieg und Recht keine Rolle",
+"Das Christentum beendete die Kriege"
+],
+"e": "Dasselbe Reich drohte mit dem Tod für verweigerte Taufe und verlangte Sonntagsruhe, Schulen und Armenfürsorge. Alkuin selbst kritisierte die Zwangstaufe der Sachsen: Glaube könne nicht erzwungen werden.",
+"x": 0,
+"h": ""
+},
+{
+"t": "mc",
+"q": "Heldensage wurde im 19. und 20. Jahrhundert auch politisch benutzt. Was ist dabei das Kernproblem?",
+"o": [
+"Eine offene, tragische Geschichte wird zum Vorbild für Opferbereitschaft gemacht",
+"Die Texte waren niemandem bekannt",
+"Heldensagen dürfen nicht übersetzt werden",
+"Es gab keine Ausgaben der Texte"
+],
+"e": "Das Lied beklagt den Kampf, zu dem es kommt. Wer daraus Treue bis in den Tod als Ideal macht, muss den klagenden Vers 49 überlesen.",
+"x": 1,
+"h": ""
+},
+{
+"t": "decide",
+"q": "Du hast das letzte Wort. Was nimmst du mit?",
+"o": [
+[
+"Haltung. Wer sein Wort hält, dem kann man trauen.",
+[
+2,
+0,
+0
+],
+"Hildebrand hielt sein Wort Dietrich gegenüber dreißig Jahre lang. Frag die Frau im bur, was sie davon hält."
+],
+[
+"Beziehung. Kein Ruf ist einen Menschen wert.",
+[
+0,
+2,
+0
+],
+"Ein Satz, den im Lied niemand ausspricht."
+],
+[
+"Zweifel. Ich prüfe, woher ich etwas weiß und wem ich glaube.",
+[
+0,
+1,
+1
+],
+"Ein nützliches Werkzeug, für Handschriften, Nachrichten und Predigten."
+]
+],
+"x": 0
+}
+]
+}
+],
+"end": [
+[
+"era",
+"êra – Das Lied der Ehre",
+"Dein Weg wurde vom Ruf bestimmt. In deiner Fassung kämpfen beide zu Ende, und einer bleibt liegen. Die Heere schweigen, dann singen sie. Man wird deinen Namen kennen. Du hast eine Welt verstanden, in der ein Mensch ohne Ansehen nichts mehr hatte, und du kannst jetzt sagen, was sie kostet."
+],
+[
+"sippa",
+"sippa – Das Lied der Heimkehr",
+"Für dich zählte die Bindung. In deiner Fassung fällt ein Speer zu Boden, ohne geworfen zu sein. Es gibt Spott aus beiden Reihen. Drei Menschen sitzen danach lange an einem Tisch und reden wenig. Sechshundert Jahre später werden Balladensänger dir recht geben."
+],
+[
+"gilouba",
+"gilouba – Das Lied des Schreibers",
+"Du hast gefragt, was über dem Kampf steht. In deiner Fassung bricht das Lied ab, weil der Schreiber die Feder hinlegt und an den Rand ein Gebet setzt. Du hast gesehen, wie Glaube tröstet, ordnet und zwingt, und unterscheidest das eine vom anderen."
+],
+[
+"gleich",
+"ebano – Das offene Blatt",
+"Ehre, Sippe und Glaube halten sich bei dir die Waage. Deine Fassung endet, wo die Handschrift endet. Das ist keine Ausrede: Du kannst begründen, warum jede Lösung etwas verliert."
+]
+],
+"wurt": [
+"Ein Bote kommt mit einer falschen Nachricht. Niemand prüft sie. Ihr verliert drei Ringe.",
+"Aus dem Heer fliegt ein Stein. Beide Seiten rücken einen Schritt vor. Ihr verliert drei Ringe.",
+"Regen fällt auf das Pergament, die Tinte verläuft. Ihr verliert drei Ringe."
+],
+"verse": [
+[
+1,
+"Ik gihorta dat seggen,",
+"Ich hörte das sagen,"
+],
+[
+2,
+"dat sih urhettun | ænon muotin,",
+"dass sich zwei Herausforderer allein begegneten,"
+],
+[
+3,
+"Hiltibrant enti Hadubrant | untar heriun tuem.",
+"Hildebrand und Hadubrand, zwischen zwei Heeren."
+],
+[
+4,
+"sunufatarungo | iro saro rihtun,",
+"Sohn und Vater richteten ihre Rüstungen,"
+],
+[
+5,
+"garutun se iro gudhamun, | gurtun sih iro suert ana,",
+"sie legten ihre Kampfhemden bereit, gürteten sich ihre Schwerter um,"
+],
+[
+6,
+"helidos, ubar hringa, | do sie to dero hiltiu ritun.",
+"die Helden, über die Panzerringe, als sie zu diesem Kampf ritten."
+],
+[
+7,
+"Hiltibrant gimahalta, Heribrantes sunu: | her uuas heroro man,",
+"Hildebrand sprach, Heribrands Sohn – er war der ältere Mann,"
+],
+[
+8,
+"ferahes frotoro; | her fragen gistuont",
+"der lebenserfahrenere –, er begann zu fragen"
+],
+[
+9,
+"fohem uuortum, | hwer sin fater wari",
+"mit wenigen Worten, wer sein Vater sei"
+],
+[
+10,
+"fireo in folche, | . . .",
+"unter den Menschen im Volk … [Lücke]"
+],
+[
+11,
+". . . | «eddo hwelihhes cnuosles du sis.",
+"… „oder aus welchem Geschlecht du bist."
+],
+[
+12,
+"ibu du mi enan sages, | ik mi de odre uuet,",
+"Wenn du mir einen nennst, weiß ich die anderen,"
+],
+[
+13,
+"chind, in chunincriche: | chud ist mir al irmindeot.»",
+"Kind, im Königreich: Mir ist das ganze Menschenvolk bekannt.“"
+],
+[
+14,
+"Hadubrant gimahalta, | Hiltibrantes sunu:",
+"Hadubrand sprach, Hildebrands Sohn:"
+],
+[
+15,
+"«dat sagetun mi | usere liuti,",
+"„Das sagten mir unsere Leute,"
+],
+[
+16,
+"alte anti frote, | dea erhina warun,",
+"alte und erfahrene, die früher lebten,"
+],
+[
+17,
+"dat Hiltibrant hætti min fater: | ih heittu Hadubrant.",
+"dass Hildebrand mein Vater hieß; ich heiße Hadubrand."
+],
+[
+18,
+"forn her ostar giweit, | floh her Otachres nid,",
+"Einst zog er nach Osten, er floh vor Otachers Hass,"
+],
+[
+19,
+"hina miti Theotrihhe | enti sinero degano filu.",
+"fort mit Theotrich und vielen seiner Krieger."
+],
+[
+20,
+"her furlaet in lante | luttila sitten",
+"Er ließ im Lande schutzlos zurück"
+],
+[
+21,
+"prut in bure, | barn unwahsan,",
+"die Frau im Haus, das unerwachsene Kind,"
+],
+[
+22,
+"arbeo laosa: | her raet ostar hina.",
+"ohne Erbe: Er ritt nach Osten fort."
+],
+[
+23,
+"des sid Detrihhe | darba gistuontun",
+"Danach geriet Dietrich in Not"
+],
+[
+24,
+"fateres mines: | dat uuas so friuntlaos man.",
+"um meinen Vater: Der war ein so freundloser Mann."
+],
+[
+25,
+"her was Otachre | ummet tirri,",
+"Er war auf Otacher maßlos zornig,"
+],
+[
+26,
+"degano dechisto | miti Deotrichhe.",
+"der liebste der Krieger bei Dietrich."
+],
+[
+27,
+"her was eo folches at ente: | imo was eo fehta ti leop:",
+"Er war stets an der Spitze des Kriegsvolks; ihm war der Kampf stets zu lieb."
+],
+[
+28,
+"chud was her | chonnem mannum.",
+"Bekannt war er kühnen Männern."
+],
+[
+29,
+"ni waniu ih | iu lib habbe.»",
+"Ich glaube nicht, dass er noch lebt.“"
+],
+[
+30,
+"«wettu irmingot, quad Hiltibrant, | obana ab hevane,",
+"„Ich rufe den großen Gott an“, sprach Hildebrand, „oben vom Himmel,"
+],
+[
+31,
+"dat du neo dana halt | mit sus sippan man",
+"dass du noch nie mit einem so nah verwandten Mann"
+],
+[
+32,
+"dinc ni gileitos.»",
+"eine Sache ausgetragen hast.“"
+],
+[
+33,
+"want her do ar arme | wuntane bauga,",
+"Da wand er vom Arm gewundene Ringe,"
+],
+[
+34,
+"cheisuringu gitan, | so imo se der chuning gap,",
+"aus Kaisergold gemacht, wie sie ihm der König gegeben hatte,"
+],
+[
+35,
+"Huneo truhtin: | «dat ih dir it nu bi huldi gibu.»",
+"der Herr der Hunnen: „Das gebe ich dir nun als Zeichen meiner Huld.“"
+],
+[
+36,
+"Hadubrant gimahalta, | Hiltibrantes sunu:",
+"Hadubrand sprach, Hildebrands Sohn:"
+],
+[
+37,
+"«mit geru scal man | geba infahan,",
+"„Mit dem Speer soll man eine Gabe annehmen,"
+],
+[
+38,
+"ort widar orte. | . . .",
+"Spitze gegen Spitze."
+],
+[
+39,
+"du bist dir alter Hun, | ummet spaher,",
+"Du bist, alter Hunne, maßlos schlau,"
+],
+[
+40,
+"spenis mih mit dinem wortun, | wili mih dinu speru werpan.",
+"lockst mich mit deinen Worten, willst mich mit deinem Speer werfen."
+],
+[
+41,
+"pist also gialtet man, | so du ewin inwit fortos.",
+"Du bist nur deshalb so alt geworden, weil du immer Hinterlist übtest."
+],
+[
+42,
+"dat sagetun mi | seolidante",
+"Das sagten mir Seefahrer,"
+],
+[
+43,
+"westar ubar wentilseo, | dat inan wic furnam:",
+"westwärts über das Weltmeer, dass ihn der Kampf dahinnahm:"
+],
+[
+44,
+"tot ist Hiltibrant, | Heribrantes suno.»",
+"Tot ist Hildebrand, Heribrands Sohn.“"
+],
+[
+45,
+"Hiltibrant gimahalta, | Heribrantes suno:",
+"Hildebrand sprach, Heribrands Sohn:"
+],
+[
+46,
+"«wela gisihu ih | in dinem hrustim,",
+"„Wohl sehe ich an deiner Rüstung,"
+],
+[
+47,
+"dat du habes heme | herron goten,",
+"dass du daheim einen guten Herrn hast,"
+],
+[
+48,
+"dat du noh bi desemo riche | reccheo ni wurti.»",
+"dass du unter dieser Herrschaft noch nie ein Verbannter wurdest."
+],
+[
+49,
+"«welaga nu, waltant got, quad Hiltibrant, | wewurt skihit.",
+"Weh nun, waltender Gott“, sprach Hildebrand, „Unheil geschieht!"
+],
+[
+50,
+"ih wallota sumaro enti wintro | sehstic ur lante,",
+"Ich wanderte sechzig Sommer und Winter außer Landes,"
+],
+[
+51,
+"dar man mih eo scerita | in folc sceotantero:",
+"wo man mich stets in die Schar der Kämpfenden einreihte;"
+],
+[
+52,
+"so man mir at burc enigeru | banun ni gifasta,",
+"doch vor keiner Burg brachte man mir den Tod."
+],
+[
+53,
+"nu scal mih suasat chind | suertu hauwan,",
+"Nun soll mich das eigene Kind mit dem Schwert hauen,"
+],
+[
+54,
+"breton mit sinu billiu, | eddo ih imo ti banin werdan.",
+"mich niederstrecken mit seiner Klinge – oder ich ihm zum Töter werden."
+],
+[
+55,
+"doh maht du nu aodlihho, | ibu dir din ellen taoc,",
+"Doch kannst du nun leicht, wenn dir deine Kraft reicht,"
+],
+[
+56,
+"in sus heremo man | hrusti giwinnan,",
+"an einem so alten Mann die Rüstung gewinnen,"
+],
+[
+57,
+"rauba birahanen, | ibu du dar enic reht habes.»",
+"die Beute rauben, wenn du darauf irgendein Recht hast.“"
+],
+[
+58,
+"«der si doh nu argosto, quad Hiltibrant, | ostarliuto,",
+"„Der wäre doch nun der Feigste“, sprach Hildebrand, „der Ostleute,"
+],
+[
+59,
+"der dir nu wiges warne, | nu dih es so wel lustit,",
+"der dir nun den Kampf verweigerte, da es dich so sehr gelüstet"
+],
+[
+60,
+"gudea gimeinun: | niuse de motti,",
+"nach dem gemeinsamen Streit. Erprobe es, wer es muss,"
+],
+[
+61,
+"hwerdar sih hiutu dero hregilo | rumen muotti,",
+"wer von beiden heute die Rüstung räumen muss"
+],
+[
+62,
+"erdo desero brunnono | bedero uualtan.»",
+"oder über diese beiden Brünnen verfügen darf.“"
+],
+[
+63,
+"do lettun se ærist | asckim scritan,",
+"Da ließen sie zuerst die Eschenlanzen fliegen"
+],
+[
+64,
+"scarpen scurim: | dat in dem sciltim stont.",
+"in scharfen Schauern, dass es in den Schilden steckte."
+],
+[
+65,
+"do stoptun to samane | staim bort chludun,",
+"Da stießen sie aufeinander, die Kampfschilde dröhnten,"
+],
+[
+66,
+"heuwun harmlicco | huitte scilti,",
+"sie hieben grimmig auf die weißen Schilde,"
+],
+[
+67,
+"unti im iro lintun | luttilo wurtun,",
+"bis ihnen die Lindenschilde klein wurden,"
+],
+[
+68,
+"giwigan miti wabnum | . . .",
+"zerhauen von den Waffen … [Text bricht ab]"
+]
+],
+"anm": [
+[
+"V. 10 f.",
+"Hier fehlt offenbar etwas: Der Bericht geht mitten im Vers in direkte Rede über."
+],
+[
+"V. 24",
+"friuntlaos: wörtlich ‚ohne Freunde, ohne Verwandte‘. Der Verbannte hat keine Sippe mehr, die ihn schützt."
+],
+[
+"V. 30",
+"irmingot: ‚großer, erhabener Gott‘. Ob das Wort hier noch vorchristlich oder schon christlich gemeint ist, bleibt umstritten."
+],
+[
+"V. 34",
+"cheisuringu: Gold aus Kaisermünzen, also byzantinische Goldmünzen, zu Armringen umgeschmiedet."
+],
+[
+"V. 46–48",
+"In der Handschrift spricht Hildebrand. Viele Forscher geben die Verse Hadubrand: Er erkenne an der Rüstung, dass sein Gegner kein Verbannter sein könne."
+],
+[
+"V. 50",
+"sechzig Sommer und Winter: Halbjahre, also dreißig Jahre."
+],
+[
+"V. 60",
+"de motti: Die Stelle ist schwierig; andere übersetzen ‚möge das Treffen entscheiden‘."
+],
+[
+"V. 65",
+"staim bort chludun: eine der dunkelsten Stellen des Liedes. Lesung und Deutung sind bis heute umstritten."
+]
+],
+"q": [
+[
+"q01",
+"Handschrift",
+"Hildebrandlied, 2° Ms. theol. 54, Universitätsbibliothek Kassel (ORKA)",
+"https://orka.bibliothek.uni-kassel.de/viewer/treasures/literature/song-of-hildebrand/",
+"Beide Seiten in hoher Auflösung, mit Beschreibung und Geschichte der Handschrift"
+],
+[
+"q02",
+"Text",
+"Hildebrandslied, althochdeutscher Text (Bibliotheca Augustana)",
+"https://www.tha.de/~harsch/germanica/Chronologie/08Jh/Hildebrand/hil_lied.html",
+"Vollständiger Text nach der Ausgabe von Horst Dieter Schlosser"
+],
+[
+"q03",
+"Forschung",
+"‚Hildebrandslied‘ im Handschriftencensus",
+"https://handschriftencensus.de/werke/2892",
+"Überlieferung und Ausgaben, laufend aktualisiert"
+],
+[
+"q04",
+"Film",
+"Das Hildebrandslied. Althochdeutsche Lesung mit Übersetzung (Epochentrotter)",
+"https://www.youtube.com/watch?v=td6rluMgssw",
+"So könnte es geklungen haben"
+],
+[
+"q05",
+"Film",
+"Hildebrandslied, althochdeutsche Version mit hochdeutschen Untertiteln (Miltas Sagenhalle)",
+"https://www.youtube.com/watch?v=vpMnA_WzBYY",
+"Zweite Lesung zum Vergleich"
+],
+[
+"q06",
+"Film",
+"Das älteste deutsche Heldenlied (Imogen Rost)",
+"https://www.youtube.com/watch?v=hV5Xqh993gE",
+"Einführung in Inhalt und Hintergrund"
+],
+[
+"q07",
+"Film",
+"Der Held von Verona: Dietrich von Bern (TempusMedius)",
+"https://www.youtube.com/watch?v=Hyq8PduIyu4",
+"Von Theoderich dem Großen zur Sagenfigur"
+],
+[
+"q08",
+"Film",
+"Die Deutschen: Karl der Große und die Sachsen (ZDF, 44 Min.)",
+"https://www.zdf.de/video/dokus/terra-x-die-deutschen-100/karl-der-grosse-und-die-sachsen-100",
+"Mission, Krieg und Herrschaft; laut ZDF verfügbar bis 14.11.2030"
+],
+[
+"q09",
+"Film",
+"Bonifatius kurz erklärt (katholisch.de)",
+"https://www.youtube.com/watch?v=lw1yyQTqOWE",
+"Kurzporträt aus kirchlicher Sicht, mit Bezug zu Fulda"
+],
+[
+"q10",
+"Material",
+"Die Geschichte der Deutschen: Kreuz und Krone, Begleitmaterial (ZDF)",
+"https://www.zdf.de/assets/terra-x-die-geschichte-der-deutschen-kreuz-und-krone-100~original",
+"Quellengestützte Aufgaben zur Christianisierung der Sachsen"
+],
+[
+"q11",
+"Wörterbuch",
+"Althochdeutsches Wörterbuch (Sächsische Akademie der Wissenschaften)",
+"https://awb.saw-leipzig.de/",
+"Das große Belegwörterbuch, online durchsuchbar"
+],
+[
+"q12",
+"Text",
+"Das Hildebrandslied, englische Übersetzung mit Einleitung (Fordham University)",
+"https://sourcebooks.web.fordham.edu/source/830hildebrandslied.asp",
+"Übersetzungsvergleich, auch für den Englischunterricht"
+],
+[
+"q13",
+"Forschung",
+"Meinolf Schumacher: Wortkampf der Generationen",
+"https://pub.uni-bielefeld.de/record/1860160",
+"Aufsatz zum Dialog zwischen Vater und Sohn, frei zugänglich"
+],
+[
+"q14",
+"Hintergrund",
+"Rostam und Sohrab (Wikipedia)",
+"https://de.wikipedia.org/wiki/Rostam_und_Sohrab",
+"Der persische Vater-Sohn-Kampf bei Firdausi"
+],
+[
+"q15",
+"Hintergrund",
+"Jüngeres Hildebrandslied (Wikipedia)",
+"https://de.wikipedia.org/wiki/J%C3%BCngeres_Hildebrandslied",
+"Die spätere Fassung mit gutem Ende"
+],
+[
+"q16",
+"Text",
+"Hildebrandslied, freie englische Übersetzung (University of Pittsburgh)",
+"https://sites.pitt.edu/~dash/hildebrand.html",
+"Mit Hinweisen auf verwandte Überlieferungen"
+],
+[
+"q17",
+"Forschung",
+"‚Merseburger Zaubersprüche‘ im Handschriftencensus",
+"https://handschriftencensus.de/werke/1545",
+"Das zweite berühmte Zeugnis: vorchristliche Götter in einer geistlichen Handschrift"
+]
+],
+"k": [
+[
+"k01",
+"Schrift",
+1,
+"Wo wurde das Hildebrandslied um 830/840 eingetragen?",
+"Im Kloster Fulda",
+"Zwei Schreiber füllten die leeren Außenseiten eines lateinischen Bibelbuchs."
+],
+[
+"k02",
+"Schrift",
+1,
+"Wo liegt die Handschrift heute?",
+"In der Universitätsbibliothek Kassel",
+"Signatur: 2° Ms. theol. 54."
+],
+[
+"k03",
+"Schrift",
+1,
+"Wie viele Verse umfasst das erhaltene Lied nach üblicher Zählung?",
+"68",
+"Der Schluss fehlt."
+],
+[
+"k04",
+"Schrift",
+1,
+"Wer gab das Lied 1812 erstmals wissenschaftlich heraus?",
+"Jacob und Wilhelm Grimm",
+"Sie erkannten auch die Stabreimform."
+],
+[
+"k05",
+"Schrift",
+2,
+"Zeichne das Zeichen Wynn und nenne seinen Lautwert.",
+"ƿ = w",
+"Es kommt aus der Runenschrift und ging über England in die Fuldaer Schrift ein."
+],
+[
+"k06",
+"Schrift",
+2,
+"Welche zwei biblischen Bücher stehen in derselben Handschrift?",
+"Buch der Weisheit und Jesus Sirach",
+"Beide auf Latein, geschrieben nach 800."
+],
+[
+"k07",
+"Schrift",
+2,
+"Was geschah 1945 mit der Handschrift, und wann war sie wieder vollständig?",
+"Sie wurde gestohlen; vollständig zurück war sie 1972",
+"Der Band kam 1955 zurück, das herausgelöste erste Blatt erst 1972."
+],
+[
+"k08",
+"Schrift",
+2,
+"Nenne ein Indiz dafür, dass die Schreiber eine Vorlage abschrieben.",
+"Abschreibefehler oder unausgefüllte Lücken im Vers",
+"Zum Beispiel die Lücke in Vers 10 f."
+],
+[
+"k09",
+"Zunge",
+1,
+"Was heißt „sunufatarungo“?",
+"Sohn und Vater",
+"Das Wort ist nur hier belegt."
+],
+[
+"k10",
+"Zunge",
+1,
+"Übersetze: chud ist mir al irmindeot.",
+"Mir ist das ganze Menschenvolk bekannt.",
+"chud lebt in ‚kund‘ weiter, deot steckt in ‚deutsch‘."
+],
+[
+"k11",
+"Zunge",
+1,
+"Was bedeutet „ort“ in „ort widar orte“?",
+"Spitze",
+"Spitze gegen Spitze, also Speer gegen Speer."
+],
+[
+"k12",
+"Zunge",
+1,
+"dat oder daz: Welche Form ist niederdeutsch?",
+"dat",
+"Das t wurde dort nicht verschoben, vgl. englisch that."
+],
+[
+"k13",
+"Zunge",
+2,
+"Bilde die Reihe zu rîtan: Präsens, Präteritum Singular, Präteritum Plural.",
+"rîtu, reit, ritum",
+"Ablautklasse I. Im Lied: raet und ritun."
+],
+[
+"k14",
+"Zunge",
+2,
+"Welcher Fall ist „speru“ in „dinu speru werpan“?",
+"Instrumental",
+"‚mit deinem Speer‘. Später verschwindet dieser Fall."
+],
+[
+"k15",
+"Zunge",
+2,
+"Warum ist „heittu“ mit tt sprachgeschichtlich falsch?",
+"Es ist aus hochdeutschem heizzu umgesetzt; altsächsisch wäre einfaches t zu erwarten",
+"Der Umschreiber hat zz mechanisch durch tt ersetzt."
+],
+[
+"k16",
+"Zunge",
+2,
+"Nenne zwei Merkmale, die auf eine bairische Vorlage deuten.",
+"p für b und ch für k am Wortanfang, zum Beispiel prut, chind",
+"Auch ao für au (laosa, taoc) passt dazu."
+],
+[
+"k17",
+"Stab",
+1,
+"Was ist ein Stabreim?",
+"Gleicher Anlaut betonter Silben",
+"Er bindet zwei Halbverse zu einer Langzeile."
+],
+[
+"k18",
+"Stab",
+1,
+"Nenne die drei Stäbe in: Hiltibrant enti Hadubrant untar heriun tuem.",
+"Hiltibrant, Hadubrant, heriun",
+"Hauptstab ist heriun."
+],
+[
+"k19",
+"Stab",
+1,
+"Nenne drei heutige Wendungen mit Stabreim.",
+"zum Beispiel: Kind und Kegel, Haus und Hof, mit Mann und Maus",
+"Der Stabreim lebt in Redensarten und in der Werbung weiter."
+],
+[
+"k20",
+"Stab",
+1,
+"Welches große altsächsische Epos erzählt das Leben Jesu in Stabreimen?",
+"Der Heliand",
+"9. Jahrhundert. Christus erscheint dort mit Zügen eines Gefolgsherrn."
+],
+[
+"k21",
+"Stab",
+2,
+"Warum staben aodlihho und ellen (V. 55)?",
+"Alle Vokale staben miteinander",
+"Verschiedene Vokale galten sogar als besonders schön."
+],
+[
+"k22",
+"Stab",
+2,
+"Wo sitzt der Hauptstab?",
+"Auf der ersten betonten Silbe des Abverses",
+"Nach ihm richten sich die Stollen im Anvers."
+],
+[
+"k23",
+"Stab",
+2,
+"Trage Vers 49 laut vor, mit deutlichen Stäben und Zäsur.",
+"welaga nu, waltant got, | wewurt skihit",
+"Die Gruppe entscheidet, ob Stäbe und Pause hörbar waren."
+],
+[
+"k24",
+"Stab",
+2,
+"Dichte aus dem Stand eine Langzeile mit h-Stab über euer Klassenzimmer oder euren Hörsaal.",
+"Freie Lösung: mindestens zwei Stäbe",
+"Beispiel: Hinten am Heizkörper | hört keiner hin."
+],
+[
+"k25",
+"Rede",
+1,
+"Womit beginnt Hildebrand das Gespräch?",
+"Mit der Frage nach dem Vater des anderen",
+"Er fragt als der Ältere und Erfahrenere (V. 7–13)."
+],
+[
+"k26",
+"Rede",
+1,
+"Was bietet Hildebrand als Zeichen an?",
+"Goldene Armringe",
+"Sie sind aus Kaisergold und stammen vom Herrn der Hunnen."
+],
+[
+"k27",
+"Rede",
+1,
+"Warum glaubt Hadubrand nicht, dass sein Vater lebt?",
+"Seefahrer haben ihm den Tod des Vaters berichtet",
+"Außerdem hält er ihn für zu kampflustig, um noch zu leben."
+],
+[
+"k28",
+"Rede",
+1,
+"Wie lange war Hildebrand fort?",
+"Dreißig Jahre",
+"Sechzig Sommer und Winter."
+],
+[
+"k29",
+"Rede",
+2,
+"Wer spricht die Verse 46–48? Nenne beide Positionen.",
+"Handschrift: Hildebrand; viele Forscher: Hadubrand",
+"Davon hängt ab, ob der Sohn zu zweifeln beginnt."
+],
+[
+"k30",
+"Rede",
+2,
+"Spielt in 60 Sekunden: Hildebrand nennt seinen Namen und einen Beweis, Hadubrand widerspricht.",
+"Freies Spiel: Die Gruppe beurteilt, ob der Beweis überzeugt",
+"Im Lied fällt der klare Satz ‚Ich bin dein Vater‘ in der Handschrift nicht."
+],
+[
+"k31",
+"Rede",
+2,
+"Wie endet der Kampf bei Firdausi, und welcher Gegenstand spielt eine Rolle?",
+"Rostam tötet Sohrab und erkennt ihn am Armreif",
+"Im Hildebrandslied werden Ringe angeboten und missverstanden."
+],
+[
+"k32",
+"Rede",
+2,
+"Wie endet das Jüngere Hildebrandslied?",
+"Vater und Sohn erkennen sich und reiten heim",
+"Es ist seit dem 15. Jahrhundert überliefert."
+],
+[
+"k33",
+"Glaube",
+1,
+"Übersetze: waltant got.",
+"Waltender, herrschender Gott",
+"Im Heliand eine feste Formel für den christlichen Gott."
+],
+[
+"k34",
+"Glaube",
+1,
+"Was bedeutet „wewurt skihit“?",
+"Unheil geschieht",
+"wurt ist ein altes Wort für Schicksal."
+],
+[
+"k35",
+"Glaube",
+1,
+"In wessen Auftrag wurde das Kloster Fulda 744 gegründet?",
+"Im Auftrag des Bonifatius",
+"Sein Schüler Sturmi baute das Kloster auf."
+],
+[
+"k36",
+"Glaube",
+1,
+"Nenne drei Bereiche des Alltags, die die Kirche im Frühmittelalter regelte.",
+"zum Beispiel: Sonntagsruhe, Fasten, Ehe, Eid, Schule, Begräbnis",
+"Religion war kein abgetrennter Bereich."
+],
+[
+"k37",
+"Glaube",
+2,
+"Was fragte Alkuin mit „Quid Hinieldus cum Christo?“",
+"Was hat Ingeld mit Christus zu tun?",
+"Er wollte Heldenlieder vom Tisch der Geistlichen fernhalten."
+],
+[
+"k38",
+"Glaube",
+2,
+"Welche Strafe drohte Karls Sachsengesetz bei Verweigerung der Taufe an?",
+"Die Todesstrafe",
+"Alkuin kritisierte den Zwang: Glaube lasse sich nicht erzwingen."
+],
+[
+"k39",
+"Glaube",
+2,
+"Erkläre den Bedeutungswandel von truhtin.",
+"Vom Herrn eines Gefolges zu Gott, dem Herrn",
+"Im Lied noch weltlich: Huneo truhtin."
+],
+[
+"k40",
+"Glaube",
+2,
+"Warum könnten Mönche ein solches Heldenlied aufgeschrieben haben? Nenne zwei Gründe.",
+"zum Beispiel: Interesse an alter Überlieferung, abschreckendes Beispiel, Schreibübung, Mission im Norden",
+"Sicher ist keiner dieser Gründe."
+],
+[
+"k41",
+"Hiutu",
+1,
+"Wer sagt es? Woher weiß er es? Wer hat etwas davon? Prüfe damit eine Nachricht aus dieser Woche.",
+"Freie Lösung: Alle drei Fragen müssen beantwortet sein",
+"Hadubrand hat keine der drei Fragen gestellt."
+],
+[
+"k42",
+"Hiutu",
+1,
+"Nenne eine heutige Situation, in der jemand aus Angst vor Gesichtsverlust nicht nachgibt.",
+"Freie Lösung mit Begründung",
+"Achte auf die Rolle der Zuschauer."
+],
+[
+"k43",
+"Hiutu",
+1,
+"Die Frau im Lied hat keinen Namen. Gib ihr einen Satz.",
+"Freie Lösung",
+"Lies den Satz laut vor. Die Gruppe schweigt drei Sekunden."
+],
+[
+"k44",
+"Hiutu",
+1,
+"Welche Geste verstehen zwei Kulturen heute verschieden? Nenne ein Beispiel.",
+"Freie Lösung",
+"Hildebrands Ringe: Gabe oder Köder?"
+],
+[
+"k45",
+"Hiutu",
+2,
+"Wo wird Religion heute benutzt, um Gewalt zu rechtfertigen, und wo, um sie zu beenden? Je ein belegtes Beispiel.",
+"Freie Lösung mit Quelle",
+"Unterscheide zwischen dem Glauben von Menschen und dem Gebrauch durch Mächtige."
+],
+[
+"k46",
+"Hiutu",
+2,
+"Loyalität oder Familie: Finde einen heutigen Konflikt und vertrete die Seite, die dir ferner liegt.",
+"Freie Lösung, eine Minute",
+"Danach nennt die Gruppe das stärkste Argument."
+],
+[
+"k47",
+"Hiutu",
+2,
+"Warum ist es problematisch, Hildebrand als Vorbild für Opferbereitschaft zu feiern?",
+"Das Lied beklagt den Kampf, es preist ihn nicht",
+"Vers 49 ist ein Klageruf."
+],
+[
+"k48",
+"Hiutu",
+2,
+"Was ist heute anders als um 830? Nenne zwei Unterschiede, die einen direkten Vergleich begrenzen.",
+"zum Beispiel: Gewaltmonopol des Staates, Menschenrechte, Religionsfreiheit, andere Rolle der Sippe",
+"Vergleichen heißt auch Unterschiede benennen."
+]
+],
+"kat": {
+"Schrift": [
+"#5A4632",
+"giscrib"
+],
+"Zunge": [
+"#2E5E73",
+"zunga"
+],
+"Stab": [
+"#7A2F4B",
+"stab"
+],
+"Rede": [
+"#B23A22",
+"wort"
+],
+"Glaube": [
+"#2F6B57",
+"gilouba"
+],
+"Hiutu": [
+"#8A6A14",
+"hiutu"
+]
+},
+"woerter": [
+[
+"Kampf und Rüstung",
+[
+[
+"asc",
+"st. m.",
+"Esche; Eschenlanze",
+"V. 63: asckim, Dat. Pl."
+],
+[
+"ban(o)",
+"sw. m.",
+"Töter, Mörder; Tod",
+"V. 52, 54; vgl. engl. bane"
+],
+[
+"billi",
+"st. n.",
+"Schwert, Klinge",
+"V. 54"
+],
+[
+"brunna",
+"sw. f.",
+"Brünne, Brustpanzer",
+"V. 62: brunnono, Gen. Pl."
+],
+[
+"degan",
+"st. m.",
+"Krieger, Gefolgsmann",
+"nicht verwandt mit ‚Degen‘ (Waffe)"
+],
+[
+"ellen",
+"st. n.",
+"Kraft, Mut",
+"V. 55"
+],
+[
+"fehta",
+"st. f.",
+"Kampf, Gefecht",
+"V. 27"
+],
+[
+"gêr",
+"st. m.",
+"Wurfspeer",
+"steckt in Gerhard, Gertrud"
+],
+[
+"gudhamo",
+"sw. m.",
+"Kampfhemd, Rüstung",
+"V. 5; gud- ‚Kampf‘"
+],
+[
+"helid",
+"st. m.",
+"Held, Krieger",
+"V. 6"
+],
+[
+"heri",
+"st. n./m.",
+"Heer",
+"V. 3; vgl. Herberge, Herzog"
+],
+[
+"hiltia",
+"st. f.",
+"Kampf",
+"V. 6; Hiltibrant, Hildegard"
+],
+[
+"hregil",
+"st. n.",
+"Rüstung, Gewand",
+"V. 61"
+],
+[
+"hring",
+"st. m.",
+"Ring; Pl. Ringpanzer",
+"V. 6"
+],
+[
+"hrust",
+"st. f.",
+"Rüstung",
+"V. 46, 56"
+],
+[
+"linta",
+"sw. f.",
+"Linde; Lindenschild",
+"V. 67"
+],
+[
+"ort",
+"st. n./m.",
+"Spitze",
+"V. 38; heute noch Darßer Ort"
+],
+[
+"rouba",
+"st. f.",
+"Beute, Raub",
+"V. 57: rauba"
+],
+[
+"saro",
+"st. n.",
+"Rüstung",
+"V. 4"
+],
+[
+"scilt",
+"st. m.",
+"Schild",
+"V. 64, 66"
+],
+[
+"scûr",
+"st. m.",
+"Schauer, Unwetter",
+"V. 64: scarpen scurim"
+],
+[
+"sper",
+"st. n.",
+"Speer",
+"V. 40"
+],
+[
+"swert",
+"st. n.",
+"Schwert",
+"V. 5, 53: suert, suertu"
+],
+[
+"urhetto",
+"sw. m.",
+"Herausforderer",
+"V. 2, nur hier belegt"
+],
+[
+"wâfan",
+"st. n.",
+"Waffe",
+"V. 68: wabnum"
+],
+[
+"wîc",
+"st. m./n.",
+"Kampf, Krieg",
+"V. 43, 59"
+]
+]
+],
+[
+"Sippe und Herrschaft",
+[
+[
+"arbi / erbi",
+"st. n.",
+"Erbe",
+"V. 22: arbeo laosa ‚ohne Erbe‘"
+],
+[
+"barn",
+"st. n.",
+"Kind, Sohn",
+"V. 21; engl. dial. bairn"
+],
+[
+"boug",
+"st. m.",
+"Ring, Armreif",
+"V. 33: bauga"
+],
+[
+"brût",
+"st. f.",
+"junge Frau, Ehefrau",
+"V. 21: prut"
+],
+[
+"bûr",
+"st. m.",
+"Haus, Wohnraum der Frau",
+"V. 21; vgl. Vogelbauer"
+],
+[
+"cheisuring",
+"st. m.",
+"Goldmünze des Kaisers",
+"V. 34"
+],
+[
+"chind",
+"st. n.",
+"Kind",
+"V. 13, 53"
+],
+[
+"chnuosal",
+"st. n.",
+"Geschlecht, Sippe",
+"V. 11: cnuosles"
+],
+[
+"chuning",
+"st. m.",
+"König",
+"V. 34"
+],
+[
+"chunincrîchi",
+"st. n.",
+"Königreich",
+"V. 13"
+],
+[
+"êra",
+"st. f.",
+"Ehre, Ansehen; Gnade",
+"nicht im Lied, aber sein Thema"
+],
+[
+"fater",
+"m.",
+"Vater",
+"V. 9, 17, 24"
+],
+[
+"firihi",
+"st. m. Pl.",
+"Menschen",
+"V. 10: fireo"
+],
+[
+"folc",
+"st. n.",
+"Volk; Kriegsvolk",
+"V. 10, 27, 51"
+],
+[
+"friuntlôs",
+"Adj.",
+"ohne Freunde und Verwandte",
+"V. 24"
+],
+[
+"huldî",
+"st. f.",
+"Huld, Gunst, Treue",
+"V. 35"
+],
+[
+"irmindeot",
+"st. f.",
+"das ganze Menschenvolk",
+"V. 13; irmin- ‚groß, gewaltig‘"
+],
+[
+"liut",
+"st. m.; Pl. liuti",
+"Leute",
+"V. 15"
+],
+[
+"man",
+"m.",
+"Mensch, Mann",
+"V. 7"
+],
+[
+"reccho",
+"sw. m.",
+"Verbannter, Fremder",
+"V. 48; daraus ‚Recke‘"
+],
+[
+"rîchi",
+"st. n.",
+"Herrschaft, Reich",
+"V. 48"
+],
+[
+"sippa",
+"st. f.",
+"Verwandtschaft; Friede",
+"V. 31: sippan man"
+],
+[
+"sunu",
+"st. m.",
+"Sohn",
+"V. 7, 14"
+],
+[
+"sunufatarungo",
+"Pl.",
+"Sohn und Vater",
+"V. 4, nur hier belegt"
+],
+[
+"swâs",
+"Adj.",
+"eigen, vertraut",
+"V. 53: suasat chind"
+],
+[
+"truhtîn",
+"st. m.",
+"Herr, Gefolgsherr; später: Gott",
+"V. 35"
+]
+]
+],
+[
+"Glaube und Schicksal",
+[
+[
+"abgot",
+"st. n.",
+"Götzenbild",
+"Gegenwort der Missionare"
+],
+[
+"bigiht",
+"st. f.",
+"Beichte",
+"aus bi-jëhan ‚bekennen‘"
+],
+[
+"buoza",
+"st. f.",
+"Besserung, Buße",
+"ursprünglich Rechtswort"
+],
+[
+"engil",
+"st. m.",
+"Engel",
+"aus lat. angelus"
+],
+[
+"fîra",
+"st. f.",
+"Feiertag",
+"aus lat. feria"
+],
+[
+"gibet",
+"st. n.",
+"Gebet",
+""
+],
+[
+"gilouba",
+"st. f.",
+"Glaube",
+"verwandt mit ‚lieb‘ und ‚erlauben‘"
+],
+[
+"ginâda",
+"st. f.",
+"Gnade, Erbarmen",
+"verdrängt langsam huldî"
+],
+[
+"got",
+"st. m.",
+"Gott",
+"V. 30, 49; zuvor auch Neutrum"
+],
+[
+"heilant",
+"st. m.",
+"Heiland, Retter",
+"übersetzt lat. salvator"
+],
+[
+"hella",
+"st. f.",
+"Hölle",
+"zuvor: verborgener Ort der Toten"
+],
+[
+"himil",
+"st. m.",
+"Himmel",
+"im Lied: hevane (V. 30), altsächsisch"
+],
+[
+"irmingot",
+"st. m.",
+"großer Gott",
+"V. 30, nur hier belegt"
+],
+[
+"chirihha",
+"sw. f.",
+"Kirche",
+"aus griech. kyriakón"
+],
+[
+"munih",
+"st. m.",
+"Mönch",
+"aus lat. monachus"
+],
+[
+"paradîsi",
+"st. n.",
+"Paradies",
+"Lehnwort"
+],
+[
+"suntea",
+"st. f.",
+"Sünde",
+""
+],
+[
+"toufî",
+"st. f.",
+"Taufe",
+"zu ‚tief, tauchen‘"
+],
+[
+"triuwa",
+"st. f.",
+"Treue, Verlässlichkeit",
+"Gefolgschaft und Glaube"
+],
+[
+"waltant",
+"Part.",
+"waltend, herrschend",
+"V. 49: waltant got"
+],
+[
+"wêwurt",
+"st. f.",
+"schlimmes Geschick, Unheil",
+"V. 49, nur hier belegt; wurt ‚Schicksal‘"
+],
+[
+"wîh",
+"Adj.",
+"heilig, geweiht",
+"vgl. Weihnachten"
+]
+]
+],
+[
+"Verben",
+[
+[
+"fragên",
+"sw. v.",
+"fragen",
+"V. 8"
+],
+[
+"furlâzan",
+"st. v. VII",
+"zurücklassen",
+"V. 20: furlaet"
+],
+[
+"garawen",
+"sw. v.",
+"bereit machen",
+"V. 5: garutun"
+],
+[
+"gëban",
+"st. v. V",
+"geben",
+"V. 34, 35: gap, gibu"
+],
+[
+"gihôren",
+"sw. v.",
+"hören",
+"V. 1: gihorta"
+],
+[
+"gimahalen",
+"sw. v.",
+"feierlich sprechen",
+"V. 7, 14; vgl. Gemahl"
+],
+[
+"giwinnan",
+"st. v. III",
+"gewinnen, erkämpfen",
+"V. 56"
+],
+[
+"giwîzan",
+"st. v. I",
+"aufbrechen, fortgehen",
+"V. 18: giweit"
+],
+[
+"gurten",
+"sw. v.",
+"gürten",
+"V. 5"
+],
+[
+"heizan",
+"st. v. VII",
+"heißen",
+"V. 17: heittu, hætti"
+],
+[
+"houwan",
+"st. v. VII",
+"hauen",
+"V. 53, 66"
+],
+[
+"infâhan",
+"st. v. VII",
+"empfangen, annehmen",
+"V. 37"
+],
+[
+"quëdan",
+"st. v. V",
+"sagen, sprechen",
+"V. 30: quad; vgl. engl. quoth"
+],
+[
+"rîtan",
+"st. v. I",
+"reiten",
+"V. 6, 22: ritun, raet"
+],
+[
+"sagên",
+"sw. v.",
+"sagen",
+"V. 12, 15"
+],
+[
+"skëhan",
+"st. v. V",
+"geschehen",
+"V. 49: skihit"
+],
+[
+"spanan",
+"st. v. VI",
+"locken",
+"V. 40: spenis; vgl. abspenstig"
+],
+[
+"wallôn",
+"sw. v.",
+"umherziehen",
+"V. 50; vgl. Wallfahrt"
+],
+[
+"wânen",
+"sw. v.",
+"meinen, vermuten",
+"V. 29"
+],
+[
+"wërdan",
+"st. v. III",
+"werden",
+"V. 48, 54, 67"
+],
+[
+"wërfan",
+"st. v. III",
+"werfen",
+"V. 40: werpan"
+],
+[
+"wintan",
+"st. v. III",
+"winden, drehen",
+"V. 33: want"
+],
+[
+"wizzan",
+"Prät.-Präs.",
+"wissen",
+"V. 12: uuet"
+]
+]
+],
+[
+"Kleine Wörter",
+[
+[
+"ibu",
+"Konj.",
+"wenn, falls",
+"V. 12, 55; vgl. engl. if"
+],
+[
+"eddo / erdo",
+"Konj.",
+"oder",
+"V. 11, 54, 62"
+],
+[
+"enti / anti",
+"Konj.",
+"und",
+"V. 3, 16"
+],
+[
+"unti",
+"Konj.",
+"bis",
+"V. 67"
+],
+[
+"doh",
+"Adv.",
+"doch",
+"V. 55"
+],
+[
+"eo / io",
+"Adv.",
+"immer, je",
+"V. 27, 51"
+],
+[
+"neo / nio",
+"Adv.",
+"nie",
+"V. 31"
+],
+[
+"ni",
+"Partikel",
+"nicht",
+"steht vor dem Verb: ni waniu"
+],
+[
+"forn",
+"Adv.",
+"einst, früher",
+"V. 18"
+],
+[
+"sid",
+"Adv.",
+"später, seither",
+"V. 23"
+],
+[
+"hiutu",
+"Adv.",
+"heute",
+"V. 61; aus hiu tagu ‚an diesem Tag‘"
+],
+[
+"noh",
+"Adv.",
+"noch",
+"V. 48"
+],
+[
+"ubar",
+"Präp.",
+"über",
+"V. 6, 43"
+],
+[
+"untar",
+"Präp.",
+"zwischen, unter",
+"V. 3"
+],
+[
+"widar",
+"Präp.",
+"gegen",
+"V. 38"
+],
+[
+"filu",
+"Adv./Subst.",
+"viel, mit Genitiv",
+"V. 19"
+],
+[
+"ummet",
+"Adv.",
+"maßlos",
+"V. 25, 39"
+],
+[
+"wela",
+"Adv.",
+"gut, wohl",
+"V. 46"
+]
+]
+]
+],
+"falsch": [
+[
+"degan",
+"Krieger",
+"nicht: Degen"
+],
+[
+"ort",
+"Spitze",
+"nicht: Ortschaft"
+],
+[
+"friunt",
+"Freund, Verwandter",
+"nicht nur: Freund"
+],
+[
+"reccho",
+"Verbannter",
+"nicht: starker Kerl"
+],
+[
+"muot",
+"Sinn, Inneres",
+"nicht: Mut"
+],
+[
+"wîp",
+"Frau",
+"nicht abwertend"
+],
+[
+"tugund",
+"Tauglichkeit, Kraft",
+"nicht: Sittsamkeit"
+],
+[
+"rîchi",
+"Herrschaft; mächtig",
+"nicht: wohlhabend"
+],
+[
+"arbeit",
+"Mühsal, Not",
+"nicht: Berufsarbeit"
+],
+[
+"wânen",
+"vermuten",
+"nicht: wahnhaft glauben"
+]
+],
+"gram": [
+[
+"1  Zeit und Raum",
+[
+"<p>Althochdeutsch (Ahd.) heißt die älteste schriftlich bezeugte Stufe des Deutschen, etwa 750 bis 1050. Ein einheitliches Althochdeutsch gab es nicht, sondern Schreibsprachen von Klöstern: Fränkisch (Fulda, Weißenburg, Lorsch), Alemannisch (St. Gallen, Reichenau, Murbach), Bairisch (Freising, Regensburg). Nördlich davon sprach man Altsächsisch (As.), das die hochdeutsche Lautverschiebung nicht mitgemacht hat.<\/p>",
+"<p>Das Hildebrandslied ist ein Mischtext: hochdeutsche Grundlage mit bairischen Zügen, darüber eine unvollständige altsächsische Färbung.<\/p>",
+""
+]
+],
+[
+"2  Schreibung und Aussprache",
+[
+"<ul>",
+"<li>Betont wird die Stammsilbe, also meist die erste: <i>Hadubrant<\/i>. Vorsilben wie <i>gi-, fur-<\/i> sind unbetont.<\/li>",
+"<li><i>uu, w, ƿ<\/i> spricht man wie englisches w in <i>water<\/i>. <i>h<\/i> vor Konsonant und im Silbenauslaut ist ein Reibelaut wie in <i>ach<\/i>: <i>naht, hringa<\/i>.<\/li>",
+"<li><i>th, dh, ð<\/i> stehen für den Laut von englisch <i>this<\/i>, der zu d wird.<\/li>",
+"<li><i>z<\/i> steht für ts (<i>zunga<\/i>) oder für ein scharfes s (<i>daz, wazzar<\/i>).<\/li>",
+"<li>Der Längenstrich (<i>î, û<\/i> oder <i>ī, ū<\/i>) stammt meist von heutigen Herausgebern. Kurze offene Silben wirklich kurz sprechen: <i>fa-ter, ge-ba<\/i>.<\/li>",
+"<li>Volle Vokale in Endsilben sind das Kennzeichen des Ahd.: <i>gurtun, scritan, banin<\/i>. Im Mittelhochdeutschen werden sie zu e.<\/li>",
+"<\/ul>",
+""
+]
+],
+[
+"3  Zweite (hochdeutsche) Lautverschiebung",
+[
+"<table class='gr'>",
+"<thead><tr><th>Germ.<\/th><th>nach Vokal<\/th><th>am Anlaut, nach Konsonant, verdoppelt<\/th><th>ohne Verschiebung (as., engl.)<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>p<\/td>",
+"<td>ff / f: <i>offan<\/i><\/td>",
+"<td>pf: <i>pfluog, scarpf<\/i><\/td>",
+"<td><i>opan, open; scarp, sharp<\/i><\/td><\/tr>",
+"",
+"<tr><td>t<\/td>",
+"<td>zz / z: <i>wazzar, daz<\/i><\/td>",
+"<td>z [ts]: <i>zunga, hërza<\/i><\/td>",
+"<td><i>watar, water; tunga, tongue<\/i><\/td><\/tr>",
+"",
+"<tr><td>k<\/td>",
+"<td>hh / h: <i>mahhôn, ih<\/i><\/td>",
+"<td>k; obd. ch, kch: <i>chind<\/i><\/td>",
+"<td><i>makon, make; ik<\/i><\/td><\/tr>",
+"",
+"<tr><td>d<\/td>",
+"<td>t: <i>fater<\/i> (zu as. <i>fadar<\/i>)<\/td>",
+"<td>t: <i>tag, tiuri<\/i><\/td>",
+"<td><i>dag, day<\/i><\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+"<p>Im Lied stehen beide Seiten nebeneinander: <i>ih<\/i> neben <i>ik<\/i>, <i>riche, reccheo<\/i> neben <i>werpan, scarpen, to, dat<\/i>. Die Doppel-t in <i>heittu, huitte, luttilo<\/i> sind falsch zurückverwandeltes hochdeutsches zz.<\/p>",
+""
+]
+],
+[
+"4  Vokale: Umlaut und Diphthonge",
+[
+"<ul>",
+"<li>Primärumlaut: kurzes a wird vor i oder j der Folgesilbe zu e: <i>gast<\/i>, Pl. <i>gesti<\/i>; <i>faran, feris<\/i>. In manchen Verbindungen bleibt er aus: <i>naht, nahti<\/i>.<\/li>",
+"<li>Altes ē wird zu ea, ia, ie: <i>hear, hiar, hier<\/i>. Altes ō wird zu uo: as. <i>gōd<\/i>, ahd. <i>guot<\/i>.<\/li>",
+"<li>Germ. ai wird vor r, h, w zu ē (<i>gêr, sêo<\/i>), sonst zu ei (<i>stein<\/i>). Germ. au wird vor h, r, l, n und den Dentalen d, t, z, s zu ō (<i>tôd, hôren<\/i>), sonst zu ou (<i>boug, ouga<\/i>).<\/li>",
+"<li>Das Lied schreibt noch <i>ao<\/i> in <i>laosa, aodlihho, taoc<\/i>, eine alte bairische Schreibung.<\/li>",
+"<\/ul>",
+""
+]
+],
+[
+"5  Substantiv",
+[
+"<table class='gr'>",
+"<thead><tr><th><\/th><th>a-Stamm m.<\/th><th>a-Stamm n.<\/th><th>ô-Stamm f.<\/th><th>i-Stamm m.<\/th><th>n-Stamm m. (schwach)<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>Sg. Nom.<\/td>",
+"<td>tag<\/td>",
+"<td>wort<\/td>",
+"<td>geba<\/td>",
+"<td>gast<\/td>",
+"<td>hano<\/td><\/tr>",
+"",
+"<tr><td>Gen.<\/td>",
+"<td>tages<\/td>",
+"<td>wortes<\/td>",
+"<td>geba<\/td>",
+"<td>gastes<\/td>",
+"<td>hanen<\/td><\/tr>",
+"",
+"<tr><td>Dat.<\/td>",
+"<td>tage<\/td>",
+"<td>worte<\/td>",
+"<td>gebu<\/td>",
+"<td>gaste<\/td>",
+"<td>hanen<\/td><\/tr>",
+"",
+"<tr><td>Akk.<\/td>",
+"<td>tag<\/td>",
+"<td>wort<\/td>",
+"<td>geba<\/td>",
+"<td>gast<\/td>",
+"<td>hanon<\/td><\/tr>",
+"",
+"<tr><td>Instr.<\/td>",
+"<td>tagu<\/td>",
+"<td>wortu<\/td>",
+"<td>–<\/td>",
+"<td>gastu<\/td>",
+"<td>–<\/td><\/tr>",
+"",
+"<tr><td>Pl. Nom./Akk.<\/td>",
+"<td>taga<\/td>",
+"<td>wort<\/td>",
+"<td>gebâ<\/td>",
+"<td>gesti<\/td>",
+"<td>hanon<\/td><\/tr>",
+"",
+"<tr><td>Gen.<\/td>",
+"<td>tago<\/td>",
+"<td>worto<\/td>",
+"<td>gebôno<\/td>",
+"<td>gesteo<\/td>",
+"<td>hanôno<\/td><\/tr>",
+"",
+"<tr><td>Dat.<\/td>",
+"<td>tagum<\/td>",
+"<td>wortum<\/td>",
+"<td>gebôm<\/td>",
+"<td>gestim<\/td>",
+"<td>hanôm<\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+"<p>Beispiele aus dem Lied: Instrumental <i>speru, suertu, billiu<\/i> ‚mit dem …‘; Genitiv Plural <i>degano, fireo, ostarliuto<\/i>; Dativ Plural <i>wortun, wabnum<\/i>. Der Plural <i>helidos<\/i> mit -os ist altsächsisch.<\/p>",
+""
+]
+],
+[
+"6  Pronomen",
+[
+"<table class='gr'>",
+"<thead><tr><th><\/th><th>1. Sg.<\/th><th>2. Sg.<\/th><th>3. Sg. m.<\/th><th>3. Sg. f.<\/th><th>3. Sg. n.<\/th><th>1. Pl.<\/th><th>2. Pl.<\/th><th>3. Pl. m.<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>Nom.<\/td>",
+"<td>ih<\/td>",
+"<td>du<\/td>",
+"<td>er (her)<\/td>",
+"<td>siu<\/td>",
+"<td>iz<\/td>",
+"<td>wir<\/td>",
+"<td>ir<\/td>",
+"<td>sie<\/td><\/tr>",
+"",
+"<tr><td>Gen.<\/td>",
+"<td>mîn<\/td>",
+"<td>dîn<\/td>",
+"<td>sîn<\/td>",
+"<td>ira<\/td>",
+"<td>es<\/td>",
+"<td>unsêr<\/td>",
+"<td>iuwêr<\/td>",
+"<td>iro<\/td><\/tr>",
+"",
+"<tr><td>Dat.<\/td>",
+"<td>mir<\/td>",
+"<td>dir<\/td>",
+"<td>imu, imo<\/td>",
+"<td>iru<\/td>",
+"<td>imu, imo<\/td>",
+"<td>uns<\/td>",
+"<td>iu<\/td>",
+"<td>im<\/td><\/tr>",
+"",
+"<tr><td>Akk.<\/td>",
+"<td>mih<\/td>",
+"<td>dih<\/td>",
+"<td>inan, in<\/td>",
+"<td>sia<\/td>",
+"<td>iz<\/td>",
+"<td>unsih<\/td>",
+"<td>iuwih<\/td>",
+"<td>sie<\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+"<table class='gr'>",
+"<thead><tr><th>Artikel / Demonstrativ<\/th><th>m.<\/th><th>n.<\/th><th>f.<\/th><th>Pl. m.<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>Nom.<\/td>",
+"<td>dër<\/td>",
+"<td>daz<\/td>",
+"<td>diu<\/td>",
+"<td>dê, dia<\/td><\/tr>",
+"",
+"<tr><td>Gen.<\/td>",
+"<td>dës<\/td>",
+"<td>dës<\/td>",
+"<td>dëra<\/td>",
+"<td>dëro<\/td><\/tr>",
+"",
+"<tr><td>Dat.<\/td>",
+"<td>dëmu<\/td>",
+"<td>dëmu<\/td>",
+"<td>dëru<\/td>",
+"<td>dêm<\/td><\/tr>",
+"",
+"<tr><td>Akk.<\/td>",
+"<td>dën<\/td>",
+"<td>daz<\/td>",
+"<td>dia<\/td>",
+"<td>dê, dia<\/td><\/tr>",
+"",
+"<tr><td>Instr.<\/td>",
+"<td>–<\/td>",
+"<td>diu<\/td>",
+"<td>–<\/td>",
+"<td>–<\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+"<p><i>her<\/i> ‚er‘ ist fränkisch und im Lied die Regel. Der bestimmte Artikel entsteht gerade erst: <i>to dero hiltiu<\/i> ‚zu diesem Kampf‘.<\/p>",
+""
+]
+],
+[
+"7  Adjektiv",
+[
+"<p>Stark dekliniert wird ohne Artikel, schwach nach dem Demonstrativ, im Prinzip wie heute: <i>blint(êr) man<\/i>, aber <i>dër blinto man<\/i>. Im Lied: <i>chonnem mannum<\/i> (stark, Dat. Pl.), <i>alter Hun<\/i>.<\/p>",
+"<p>Steigerung mit -iro/-ôro und -isto/-ôsto: <i>frôt, frôtoro<\/i> ‚der erfahrenere‘ (V. 8), <i>hêroro<\/i> ‚der ältere, ehrwürdigere‘ (V. 7; daraus unser <i>Herr<\/i>), <i>dechisto<\/i> ‚der liebste‘ (V. 26), <i>argosto<\/i> ‚der feigste‘ (V. 58).<\/p>",
+""
+]
+],
+[
+"8  Starke Verben: Ablaut",
+[
+"<table class='gr'>",
+"<thead><tr><th>Klasse<\/th><th>Infinitiv<\/th><th>1. Sg. Präs.<\/th><th>1./3. Sg. Prät.<\/th><th>1. Pl. Prät.<\/th><th>Part. Prät.<\/th><th>im Lied<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>I<\/td>",
+"<td>rîtan<\/td>",
+"<td>rîtu<\/td>",
+"<td>reit<\/td>",
+"<td>ritum<\/td>",
+"<td>giritan<\/td>",
+"<td>ritun, raet, giweit, scritan<\/td><\/tr>",
+"",
+"<tr><td>II<\/td>",
+"<td>biotan<\/td>",
+"<td>biutu<\/td>",
+"<td>bôt<\/td>",
+"<td>butum<\/td>",
+"<td>gibotan<\/td>",
+"<td>floh (fliohan)<\/td><\/tr>",
+"",
+"<tr><td>III a<\/td>",
+"<td>findan<\/td>",
+"<td>findu<\/td>",
+"<td>fand<\/td>",
+"<td>fundum<\/td>",
+"<td>fundan<\/td>",
+"<td>want (wintan)<\/td><\/tr>",
+"",
+"<tr><td>III b<\/td>",
+"<td>wërfan<\/td>",
+"<td>wirfu<\/td>",
+"<td>warf<\/td>",
+"<td>wurfum<\/td>",
+"<td>giworfan<\/td>",
+"<td>werpan, wurtun<\/td><\/tr>",
+"",
+"<tr><td>IV<\/td>",
+"<td>nëman<\/td>",
+"<td>nimu<\/td>",
+"<td>nam<\/td>",
+"<td>nâmum<\/td>",
+"<td>ginoman<\/td>",
+"<td>furnam<\/td><\/tr>",
+"",
+"<tr><td>V<\/td>",
+"<td>gëban<\/td>",
+"<td>gibu<\/td>",
+"<td>gab<\/td>",
+"<td>gâbum<\/td>",
+"<td>gigëban<\/td>",
+"<td>gap, gibu, quad<\/td><\/tr>",
+"",
+"<tr><td>VI<\/td>",
+"<td>faran<\/td>",
+"<td>faru<\/td>",
+"<td>fuor<\/td>",
+"<td>fuorum<\/td>",
+"<td>gifaran<\/td>",
+"<td>stont, spenis<\/td><\/tr>",
+"",
+"<tr><td>VII<\/td>",
+"<td>lâzan<\/td>",
+"<td>lâzu<\/td>",
+"<td>liaz<\/td>",
+"<td>liazum<\/td>",
+"<td>gilâzan<\/td>",
+"<td>furlaet, lettun, heuwun<\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+""
+]
+],
+[
+"9  Konjugation im Überblick",
+[
+"<table class='gr'><caption>Präsens Indikativ<\/caption>",
+"<thead><tr><th><\/th><th>stark: nëman<\/th><th>schwach I: suochen<\/th><th>schwach II: salbôn<\/th><th>schwach III: habên<\/th><th>sîn<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>ih<\/td>",
+"<td>nimu<\/td>",
+"<td>suochu<\/td>",
+"<td>salbôm<\/td>",
+"<td>habêm<\/td>",
+"<td>bim<\/td><\/tr>",
+"",
+"<tr><td>du<\/td>",
+"<td>nimis<\/td>",
+"<td>suochis<\/td>",
+"<td>salbôs<\/td>",
+"<td>habês<\/td>",
+"<td>bist<\/td><\/tr>",
+"",
+"<tr><td>er<\/td>",
+"<td>nimit<\/td>",
+"<td>suochit<\/td>",
+"<td>salbôt<\/td>",
+"<td>habêt<\/td>",
+"<td>ist<\/td><\/tr>",
+"",
+"<tr><td>wir<\/td>",
+"<td>nëmemês<\/td>",
+"<td>suochemês<\/td>",
+"<td>salbômês<\/td>",
+"<td>habêmês<\/td>",
+"<td>birum<\/td><\/tr>",
+"",
+"<tr><td>ir<\/td>",
+"<td>nëmet<\/td>",
+"<td>suochet<\/td>",
+"<td>salbôt<\/td>",
+"<td>habêt<\/td>",
+"<td>birut<\/td><\/tr>",
+"",
+"<tr><td>sie<\/td>",
+"<td>nëmant<\/td>",
+"<td>suochent<\/td>",
+"<td>salbônt<\/td>",
+"<td>habênt<\/td>",
+"<td>sint<\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+"<table class='gr'><caption>Präteritum<\/caption>",
+"<thead><tr><th><\/th><th>stark: nëman<\/th><th>schwach I: suochen<\/th><th>Konjunktiv Prät. (stark)<\/th><th>sîn / wësan<\/th><\/tr>",
+"<\/thead>",
+"<tbody>",
+"<tr><td>ih<\/td>",
+"<td>nam<\/td>",
+"<td>suohta<\/td>",
+"<td>nâmi<\/td>",
+"<td>was<\/td><\/tr>",
+"",
+"<tr><td>du<\/td>",
+"<td>nâmi<\/td>",
+"<td>suohtôs<\/td>",
+"<td>nâmîs<\/td>",
+"<td>wâri<\/td><\/tr>",
+"",
+"<tr><td>er<\/td>",
+"<td>nam<\/td>",
+"<td>suohta<\/td>",
+"<td>nâmi<\/td>",
+"<td>was<\/td><\/tr>",
+"",
+"<tr><td>wir<\/td>",
+"<td>nâmum<\/td>",
+"<td>suohtum<\/td>",
+"<td>nâmîm<\/td>",
+"<td>wârum<\/td><\/tr>",
+"",
+"<tr><td>ir<\/td>",
+"<td>nâmut<\/td>",
+"<td>suohtut<\/td>",
+"<td>nâmît<\/td>",
+"<td>wârut<\/td><\/tr>",
+"",
+"<tr><td>sie<\/td>",
+"<td>nâmun<\/td>",
+"<td>suohtun<\/td>",
+"<td>nâmîn<\/td>",
+"<td>wârun<\/td><\/tr>",
+"",
+"<\/tbody><\/table>",
+"<p>Schwache Verben bilden das Präteritum mit -t-: <i>gihorta, gurtun, rihtun, wallota, sagetun<\/i>. Präterito-Präsentien haben Vergangenheitsform, aber Gegenwartssinn: <i>weiz<\/i> ‚ich weiß‘ (V. 12: uuet), <i>scal<\/i> ‚soll‘, <i>mac<\/i> ‚kann‘, <i>muoz<\/i> ‚darf, kann‘.<\/p>",
+""
+]
+],
+[
+"10  Satzbau",
+[
+"<ul>",
+"<li>Verneinung mit <i>ni<\/i> direkt vor dem Verb: <i>ni waniu ih<\/i>.<\/li>",
+"<li>Das Subjektpronomen kann fehlen: <i>want her do<\/i>, aber <i>spenis mih<\/i> ‚du lockst mich‘.<\/li>",
+"<li>Der Genitiv leistet viel: <i>degano filu<\/i> ‚viele Krieger‘, <i>wiges warnen<\/i> ‚den Kampf verweigern‘, <i>darba fateres mines<\/i> ‚Mangel an meinem Vater‘.<\/li>",
+"<li>Der Konjunktiv steht in indirekter Frage und Zweifel: <i>hwer sin fater wari<\/i>.<\/li>",
+"<li>Ein Futur gibt es nicht, das Präsens oder <i>scal<\/i> mit Infinitiv übernimmt es: <i>nu scal mih … hauwan<\/i>.<\/li>",
+"<\/ul>",
+""
+]
+],
+[
+"11  Der Stabreimvers",
+[
+"<ul>",
+"<li>Eine Langzeile besteht aus Anvers und Abvers, getrennt durch eine Zäsur. Jeder Halbvers hat zwei Haupthebungen.<\/li>",
+"<li>Der erste betonte Anlaut des Abverses ist der Hauptstab. Im Anvers stehen ein oder zwei Stollen mit demselben Anlaut.<\/li>",
+"<li>Alle Vokale staben miteinander. sp, st und sk staben nur mit sich selbst.<\/li>",
+"<li>Bevorzugt staben Substantive und Adjektive, seltener Verben, kaum Präpositionen und Pronomen.<\/li>",
+"<li>Das Lied hält sich nicht immer daran: Es gibt Prosazeilen (V. 33–35), Lücken und Verse mit gekreuzten Stäben (V. 40: sp – w | w – sp – w).<\/li>",
+"<\/ul>",
+""
+]
+]
+]
+}
+;
+</script>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const M = $("#main");
+const ENT = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ENT[c]);
+const mix = a => {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const KEY = "hildebrandslied-spiel-1";
+const leer = () => ({fig: null, name: "", modus: "os", frei: false, lv: {}, w: [0, 0, 0], wahl: {}, wurt: 0, minus: 0, rat: 3, vers: ""});
+let S = leer();
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) S = Object.assign(leer(), x); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const FIG = id => D.fig.find(f => f.id === id);
+const WERT = ["êra", "sippa", "gilouba"];
+const max = t => t.t === "decide" ? 1 : (t.t === "mc" || t.t === "text") ? 2 : 3;
+const tasks = l => l.tasks.filter(t => S.modus === "st" || !t.x);
+const lmax = l => tasks(l).reduce((a, t) => a + max(t), 0);
+const best = n => (S.lv[n] || {}).best || 0;
+const noetig = l => Math.ceil(.6 * lmax(l));
+const geschafft = n => best(n) >= noetig(D.lev[n - 1]);
+const offen = n => S.frei || n === 1 || geschafft(n - 1);
+const ringe = () => Math.max(0, D.lev.reduce((a, l) => a + best(l.n), 0) - S.minus);
+
+const FARBE = {hil: ["#a93a22", "#f4f3ea"], had: ["#2e5e73", "#f4f3ea"], pru: ["#7a2f4b", "#e9c66a"],
+  mun: ["#5a4632", "#f4f3ea"], sco: ["#c99a2e", "#1b2522"], sah: ["#2f6b5e", "#e9c66a"]};
+const ZEICHEN = {
+  hil: '<circle cx="22" cy="28" r="9"/><circle cx="31" cy="28" r="9"/>',
+  had: '<path d="M26 14V46M20 23l6-11 6 11"/>',
+  pru: '<path d="M14 30L26 17l12 13M18 28v14h16V28M26 42v-8"/>',
+  mun: '<path d="M37 13C26 16 18 27 15 44M37 13c1 10-5 17-15 19"/>',
+  sco: '<path d="M17 14v18a9 9 0 0 0 18 0V14M15 14h22M22 15v24M26 15v26M30 15v24"/>',
+  sah: '<path d="M26 12v32M16 23h20"/>'};
+const FORM = 'd="M4 5h44v24c0 14-10 22-22 28C14 51 4 43 4 29z"';
+const schild = id => `<svg viewBox="0 0 52 60" aria-hidden="true"><path ${FORM} fill="${FARBE[id][0]}"/>
+<g fill="none" stroke="${FARBE[id][1]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ZEICHEN[id]}</g></svg>`;
+const nrschild = (n, an) => `<svg class="nr" viewBox="0 0 52 60" aria-hidden="true"><path ${FORM} fill="${an ? "#2f6b5e" : "#1b2522"}"/>
+<text x="26" y="38" text-anchor="middle" font-size="26" font-weight="700" fill="#f4f3ea" font-family="Georgia,serif">${n}</text></svg>`;
+
+function heer() { // zwei Heere, dazwischen die Lücke
+  let s = "", r = 7;
+  const z = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 34; i++) {
+    const l = i < 17, x = Math.round(l ? 14 + i * 21 + z() * 8 : 634 + (i - 17) * 21 + z() * 8);
+    const y = Math.round(150 - z() * 70), k = Math.round((l ? 1 : -1) * (4 + z() * 5));
+    s += `<path d="M${x} 300L${x + k} ${y}" stroke="#8b938a" stroke-width="2.5"/>`;
+    s += `<path d="M${x + k - 4} ${y}l4-17 4 17z" fill="#dfe3da"/>`;
+  }
+  for (let i = 0; i < 22; i++) {
+    const l = i < 11, x = l ? 20 + i * 33 : 650 + (i - 11) * 33, y = 285 + (i % 2) * 10;
+    s += `<circle cx="${x}" cy="${y}" r="26" fill="${l ? "#7d2d1c" : "#264d5e"}" stroke="#1b2522" stroke-width="3"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="7" fill="#c99a2e"/>`;
+  }
+  const held = (x, d, c) => `<g transform="translate(${x} 0) scale(${d} 1)">
+<path d="M4 312L24 112" stroke="#dfe3da" stroke-width="3.5"/><path d="M19 114l7-26 5 27z" fill="#f4f3ea"/>
+<circle cx="-2" cy="252" r="36" fill="${c}" stroke="#e6e4d6" stroke-width="3"/><circle cx="-2" cy="252" r="9" fill="#e9c66a"/></g>`;
+  s += held(436, 1, "#a93a22") + held(570, -1, "#2e5e73");
+  s += '<g fill="none" stroke="#e9c66a" stroke-width="5"><circle cx="496" cy="206" r="11"/><circle cx="512" cy="214" r="11"/></g>';
+  return `<svg viewBox="0 0 1000 312" role="img" aria-label="Zwei Heere, dazwischen zwei Krieger und zwei goldene Ringe">${s}</svg>`;
+}
+
+function stand() {
+  const f = FIG(S.fig);
+  $("#stand").innerHTML = f ? `<span>${esc(S.name || f.name)}, ${esc(f.rolle)}</span><span>Ringe <b>${ringe()}</b></span>
+${WERT.map((n, i) => `<span>${n} <b>${S.w[i]}</b></span>`).join("")}<span>wêwurt <b>${S.wurt} von 8</b></span><span>Rat <b>${S.rat}</b></span>` : "";
+}
+
+function vStart() {
+  M.innerHTML = `<div class="held">${heer()}<div class="txt"><div><h1>Sohn und Vater, zwischen zwei Heeren</h1>
+<p class="lang" lang="goh">Hiltibrant enti Hadubrant untar heriun tuem</p></div>
+<div><p>Das älteste deutsche Heldenlied bricht mitten im Kampf ab. Du trittst als Figur in diese Welt ein, entzifferst die Handschrift,
+lernst ihre Sprache und findest heraus, warum keiner von beiden nachgibt.</p>
+<div class="reihe"><a class="btn" href="${S.fig ? "#karte" : "#figur"}">${S.fig ? "Weiterspielen" : "Spiel beginnen"}</a>
+<a class="btn leise" href="#brett">Zum Brettspiel</a></div></div></div></div>
+<h2>So spielst du</h2>
+<p>Sieben Levels, jedes an einem anderen Ort. Richtige Antworten bringen goldene Ringe (<span class="lang">bauga</span>).
+Mit 60 Prozent der Ringe öffnet sich das nächste Level. Jeder Fehler spannt den Faden des Unheils: Bei acht Fehlern schlägt
+<span class="lang">wêwurt</span> zu und nimmt drei Ringe.</p>
+<p>An manchen Stellen gibt es kein Richtig oder Falsch. Deine Entscheidungen verändern drei Werte: <span class="lang">êra</span> (Ehre),
+<span class="lang">sippa</span> (Bindung) und <span class="lang">gilouba</span> (Glaube). Sie bestimmen, wie dein Lied endet.</p>
+<p class="gluck">Viel Erfolg!</p>`;
+}
+
+function vFigur() {
+  let wahl = S.fig, modus = S.modus;
+  M.innerHTML = `<h1>Wer bist du?</h1><p>Jede Figur hat ein Heimatlevel. Dort bringt eine fehlerfreie Aufgabe einen Ring mehr.</p>
+<div class="figs">${D.fig.map(f => `<button class="fig" data-f="${f.id}" aria-pressed="${wahl === f.id}"><span class="kopf">${schild(f.id)}
+<span><b>${esc(f.name)}</b>${esc(f.rolle)}<br><small>${esc(f.art)} · Heimat: Level ${f.lvl}</small></span></span>
+<span>${esc(f.text)}</span><i>${esc(f.frage)}</i></button>`).join("")}</div>
+<h2>Name und Schwierigkeit</h2>
+<label>Dein Name (freiwillig, erscheint auf der Chronik)<br><input type="text" id="nm" maxlength="40" style="max-width:360px" value="${esc(S.name)}"></label>
+<div class="reihe" role="group" aria-label="Schwierigkeit"><button class="btn leise" data-m="os">Oberstufe</button>
+<button class="btn leise" data-m="st">Studium (mit Zusatzaufgaben)</button></div>
+<div class="reihe"><button class="btn" id="los">Los</button><span id="hin" role="status"></span></div>`;
+  const mal = () => M.querySelectorAll("[data-m]").forEach(b => {
+    const a = b.dataset.m === modus; b.setAttribute("aria-pressed", a); b.classList.toggle("leise", !a);
+  });
+  mal();
+  M.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { modus = b.dataset.m; mal(); });
+  M.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    wahl = b.dataset.f; M.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  $("#los").onclick = () => {
+    if (!wahl) { $("#hin").textContent = "Wähle zuerst eine Figur."; return; }
+    S.fig = wahl; S.modus = modus; S.name = $("#nm").value.trim(); save(); location.hash = "#karte";
+  };
+}
+
+function vKarte() {
+  if (!S.fig) { location.hash = "#figur"; return; }
+  M.innerHTML = `<h1>Der Weg</h1><ul class="karte">${D.lev.map(l => {
+    const o = offen(l.n), g = geschafft(l.n);
+    return `<li class="${o ? "" : "zu"}">${nrschild(l.n, g)}<div><b>${esc(l.titel)}</b>
+<p>${esc(l.ort)} · ${o ? `${best(l.n)} Ringe, nötig sind ${noetig(l)}${g ? " · geschafft" : ""}` : "noch verschlossen"}</p></div>
+${o ? `<a class="btn" href="#level-${l.n}">${best(l.n) ? "Noch einmal" : "Betreten"}</a>` : ""}</li>`;
+  }).join("")}</ul>
+<div class="reihe">${geschafft(7) ? '<a class="btn" href="#chronik">Meine Chronik</a>' : ""}<a class="btn leise" href="#figur">Figur wechseln</a>
+<button class="btn leise" id="frei">${S.frei ? "Levels nacheinander öffnen" : "Alle Levels öffnen (Unterricht)"}</button>
+<button class="btn leise" id="neu">Spielstand löschen</button></div>`;
+  $("#frei").onclick = () => { S.frei = !S.frei; save(); vKarte(); };
+  let sicher = false;
+  $("#neu").onclick = e => {
+    if (!sicher) { sicher = true; e.target.textContent = "Wirklich löschen?"; return; }
+    S = leer(); save(); stand(); location.hash = "#start";
+  };
+}
+
+let L = null;
+function vLevel(n) {
+  if (!S.fig) { location.hash = "#figur"; return; }
+  if (!offen(n)) { location.hash = "#karte"; return; }
+  const l = D.lev[n - 1];
+  L = {l, ts: tasks(l), i: 0, p: 0};
+  M.innerHTML = `<div class="szene"><p class="ort">Level ${n} · ${esc(l.ort)}</p><h1>${esc(l.titel)}</h1><p>${esc(l.szene)}</p>
+<p class="ich">${esc(l.fig[S.fig])}</p></div>
+<div class="reihe"><button class="btn" id="go">Aufgaben beginnen</button><a class="btn leise" href="#karte">Zurück</a></div>`;
+  $("#go").onclick = aufgabe;
+}
+
+function aufgabe() {
+  const {l, ts, i} = L;
+  if (i >= ts.length) return ende();
+  const t = ts[i];
+  L.versuch = 0; L.fertig = false;
+  M.innerHTML = `<div class="spalt"><div class="szene"><p class="ort">Level ${l.n} · ${esc(l.ort)}</p><h1>${esc(l.titel)}</h1>
+<p class="ich">${esc(l.fig[S.fig])}</p><p><a href="#text" target="_blank" rel="noopener">Lied nachschlagen</a><br>
+<a href="#woerter" target="_blank" rel="noopener">Wörter nachschlagen</a></p></div>
+<div class="auf"><p class="zahl">Aufgabe ${i + 1} von ${ts.length}${t.x ? " · Zusatz Studium" : ""}</p><p class="frage">${esc(t.q)}</p>
+<div id="box"></div><div id="akt" class="reihe"></div><div id="erk" aria-live="polite"></div></div></div>`;
+  ART[t.t](t, $("#box"), $("#akt"));
+  if (!["decide", "trust", "compose"].includes(t.t) && S.rat > 0) {
+    const b = document.createElement("button");
+    b.className = "btn leise"; b.id = "rat"; b.textContent = `Rat holen (noch ${S.rat})`;
+    b.onclick = () => { S.rat--; save(); stand(); b.remove(); rat(t); };
+    $("#akt").append(b);
+  }
+  M.focus({preventScroll: true}); window.scrollTo(0, 0);
+}
+
+function rat(t) {
+  const h = document.createElement("p");
+  h.innerHTML = "<i>Rat: </i>";
+  let s = "";
+  if (t.t === "mc") {
+    const w = [...M.querySelectorAll(".opt:not([disabled])")].filter(b => b.dataset.i !== "0");
+    mix(w).slice(0, Math.max(1, w.length - 1)).forEach(b => { b.classList.add("weg"); b.disabled = true; });
+    s = t.h || "Falsche Antworten sind gestrichen.";
+  }
+  if (t.t === "multi") s = "Sicher richtig ist: " + t.o[t.c[0]];
+  if (t.t === "text") s = t.h;
+  if (t.t === "order") s = "Am Anfang steht: " + t.o[0];
+  if (t.t === "match") s = `${t.p[0][0]} gehört zu: ${t.p[0][1]}`;
+  if (t.t === "class") s = `„${t.i[0][0]}“ gehört zu: ${t.b[t.i[0][1]]}`;
+  if (t.t === "stab") s = `Der letzte Stab im Vers steht auf ${t.w[t.c[t.c.length - 1]]}.`;
+  h.append(s); $("#box").append(h);
+}
+
+function fehler() {
+  S.wurt++;
+  let r = "";
+  if (S.wurt >= 8) {
+    S.wurt = 0; S.minus += 3;
+    r = `<div class="wurtmeld"><p><b lang="goh">wêwurt skihit.</b> ${esc(mix(D.wurt)[0])}</p></div>`;
+  }
+  save(); stand();
+  return r;
+}
+
+function fertig(t, p, extra = "") {
+  if (L.fertig) return;
+  L.fertig = true;
+  const m = max(t), hb = p === m && t.t !== "decide" && FIG(S.fig).lvl === L.l.n ? 1 : 0, g = p + hb;
+  L.p += g;
+  const r = $("#rat"); if (r) r.remove();
+  const urteil = p === m ? "Richtig." : p > 0 ? "Teilweise richtig." : "Leider nicht.";
+  const u = t.t === "decide" ? "" : `<p class="urteil ${p >= m / 2 ? "gut" : "schlecht"}">${t.t === "trust" ? "" : urteil}
+${g} ${g === 1 ? "Ring" : "Ringe"}${hb ? " (mit Heimatbonus)" : ""}</p>`;
+  $("#erk").innerHTML = `<div class="erk">${u}${extra}${t.e ? `<p>${esc(t.e)}</p>` : ""}
+<button class="btn" id="weiter">${L.i + 1 < L.ts.length ? "Weiter" : "Level abschließen"}</button></div>`;
+  save(); stand();
+  $("#weiter").onclick = () => { L.i++; aufgabe(); };
+}
+
+const knopf = (akt, txt, fn) => {
+  const b = document.createElement("button");
+  b.className = "btn"; b.textContent = txt; b.onclick = () => fn(b); akt.append(b);
+  return b;
+};
+const norm = s => s.toLowerCase().replace(/ƿ/g, "w").replace(/ſ/g, "s").replace(/[.,!?;:„“"]/g, "").replace(/[âā]/g, "a")
+  .replace(/\s+/g, " ").trim();
+const hinweis = s => { $("#erk").innerHTML = `<p class="erk">${s}</p>`; };
+const umschalten = box => box.querySelectorAll("[aria-pressed]").forEach(b => {
+  b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+});
+function pruefWahl(t, box, akt) {
+  umschalten(box);
+  knopf(akt, "Prüfen", k => {
+    const bs = [...box.querySelectorAll("[data-i]")];
+    if (!bs.some(b => b.getAttribute("aria-pressed") === "true")) return hinweis("Wähle zuerst etwas aus.");
+    let f = 0;
+    bs.forEach(b => {
+      const r = t.c.includes(+b.dataset.i), a = b.getAttribute("aria-pressed") === "true";
+      if (r) b.classList.add("ja"); else if (a) b.classList.add("nein");
+      if (r !== a) f++;
+      b.disabled = true;
+    });
+    k.remove();
+    fertig(t, Math.max(0, 3 - f), f ? fehler() : "");
+  });
+}
+function pruefSelect(t, box, akt, soll, wort) {
+  knopf(akt, "Prüfen", k => {
+    const zs = [...box.querySelectorAll("[data-i]")];
+    if (zs.some(z => $("select", z).value === "")) return hinweis("Es fehlt noch eine Zuordnung.");
+    let r = 0;
+    zs.forEach(z => {
+      const i = +z.dataset.i, s = $("select", z), g = +s.value === soll(i);
+      if (g) r++;
+      z.classList.add(g ? "ja" : "nein");
+      const b = document.createElement("b"); b.textContent = wort(i); s.replaceWith(b);
+    });
+    const q = r / zs.length;
+    k.remove();
+    fertig(t, q === 1 ? 3 : q >= .7 ? 2 : q >= .4 ? 1 : 0, (q < 1 ? fehler() : "") + `<p>${r} von ${zs.length} richtig zugeordnet.</p>`);
+  });
+}
+const auswahl = (cls, i, txt, opts) => `<div class="zeile ${cls}" data-i="${i}"><span>${esc(txt)}</span>
+<select aria-label="${esc(txt)}"><option value="">wählen …</option>${opts}</select></div>`;
+
+const ART = {
+  mc(t, box) {
+    box.innerHTML = mix(t.o.map((o, i) => i)).map(i => `<button class="opt" data-i="${i}">${esc(t.o[i])}</button>`).join("");
+    const alle = [...box.querySelectorAll(".opt")], zu = () => alle.forEach(x => x.disabled = true);
+    alle.forEach(b => b.onclick = () => {
+      if (L.fertig) return;
+      if (b.dataset.i === "0") { b.classList.add("ja"); zu(); fertig(t, Math.max(0, 2 - L.versuch)); return; }
+      b.classList.add("nein"); b.disabled = true; L.versuch++;
+      const w = fehler();
+      if (L.versuch >= 2) { $('[data-i="0"]', box).classList.add("ja"); zu(); fertig(t, 0, w); }
+      else $("#erk").innerHTML = w + '<p class="erk">Noch ein Versuch, dann für einen Ring.</p>';
+    });
+  },
+  multi(t, box, akt) {
+    box.innerHTML = mix(t.o.map((o, i) => i)).map(i => `<button class="opt" data-i="${i}" aria-pressed="false">${esc(t.o[i])}</button>`).join("");
+    pruefWahl(t, box, akt);
+  },
+  stab(t, box, akt) {
+    box.innerHTML = `<div class="verse" lang="goh">${t.w.map((w, i) => w === "|" ? '<span class="zaesur" title="Zäsur">|</span>'
+      : `<button class="wort" data-i="${i}" aria-pressed="false">${esc(w)}</button>`).join("")}</div>`;
+    pruefWahl(t, box, akt);
+  },
+  text(t, box, akt) {
+    box.innerHTML = '<label>Deine Antwort<input type="text" id="tx" autocomplete="off" autocapitalize="off" spellcheck="false"></label>';
+    const pr = k => {
+      if (L.fertig) return;
+      const v = norm($("#tx").value);
+      if (!v) return;
+      if (t.a.map(norm).includes(v)) { k.remove(); $("#tx").disabled = true; fertig(t, Math.max(0, 2 - L.versuch)); return; }
+      L.versuch++;
+      const w = fehler();
+      if (L.versuch >= 2) { k.remove(); $("#tx").disabled = true; fertig(t, 0, w + `<p>Lösung: <b>${esc(t.a[0])}</b></p>`); }
+      else $("#erk").innerHTML = w + `<p class="erk">Noch nicht. Tipp: ${esc(t.h)}</p>`;
+    };
+    const k = knopf(akt, "Prüfen", pr);
+    $("#tx").onkeydown = e => { if (e.key === "Enter") pr(k); };
+  },
+  order(t, box, akt) {
+    let a = mix(t.o.map((o, i) => i));
+    while (a.every((x, i) => x === i)) a = mix(a);
+    const z = () => {
+      box.innerHTML = a.map((x, i) => `<div class="zeile"><span>${i + 1}. ${esc(t.o[x])}</span><span class="pf">
+<button data-r="-1" data-p="${i}" aria-label="nach oben"${i ? "" : " disabled"}>↑</button>
+<button data-r="1" data-p="${i}" aria-label="nach unten"${i < a.length - 1 ? "" : " disabled"}>↓</button></span></div>`).join("");
+      box.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+        const i = +b.dataset.p, j = i + (+b.dataset.r);
+        [a[i], a[j]] = [a[j], a[i]]; z();
+        const n = $(`[data-r="${b.dataset.r}"][data-p="${j}"]`, box);
+        if (n && !n.disabled) n.focus();
+      });
+    };
+    z();
+    knopf(akt, "Prüfen", k => {
+      const r = a.filter((x, i) => x === i).length, q = r / a.length;
+      k.remove();
+      box.innerHTML = t.o.map((o, i) => `<div class="zeile ${a[i] === i ? "ja" : "nein"}"><span>${i + 1}. ${esc(o)}</span></div>`).join("");
+      fertig(t, q === 1 ? 3 : q >= .55 ? 2 : q >= .25 ? 1 : 0,
+        (q < 1 ? fehler() : "") + `<p>${r} von ${a.length} Plätzen stimmen. Oben steht die richtige Reihenfolge.</p>`);
+    });
+  },
+  match(t, box, akt) {
+    const ix = t.p.map((p, i) => i), o = mix(ix).map(j => `<option value="${j}">${esc(t.p[j][1])}</option>`).join("");
+    box.innerHTML = mix(ix).map(i => auswahl("m", i, t.p[i][0], o)).join("");
+    pruefSelect(t, box, akt, i => i, i => t.p[i][1]);
+  },
+  class(t, box, akt) {
+    const o = t.b.map((b, j) => `<option value="${j}">${esc(b)}</option>`).join("");
+    box.innerHTML = mix(t.i.map((p, i) => i)).map(i => auswahl("c", i, t.i[i][0], o)).join("");
+    pruefSelect(t, box, akt, i => t.i[i][1], i => t.b[t.i[i][1]]);
+  },
+  decide(t, box) {
+    box.innerHTML = t.o.map((o, i) => `<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("");
+    box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const o = t.o[+b.dataset.i], alt = S.wahl[L.l.n];
+      if (alt) alt.w.forEach((x, i) => S.w[i] -= x);
+      o[1].forEach((x, i) => S.w[i] += x);
+      S.wahl[L.l.n] = {w: o[1], txt: o[0]};
+      b.setAttribute("aria-pressed", true);
+      box.querySelectorAll(".opt").forEach(x => x.disabled = true);
+      const w = o[1].map((x, i) => x ? `${WERT[i]} ${x > 0 ? "+" : "−"}${Math.abs(x)}` : "").filter(Boolean).join(", ");
+      fertig(t, 1, `<p>${esc(o[2])}</p><p><b>${w}</b></p>`);
+    });
+  },
+  trust(t, box) {
+    let i = 0, v = 2;
+    const bal = () => `<p class="zahl">Vertrauen: ${v} von 12</p><div class="trust"><i style="width:${v / 12 * 100}%"></i></div>`;
+    const z = (rk = "") => {
+      if (i >= t.r.length) {
+        const s = v >= 9 ? "Hadubrant senkt den Speer. Die Heere warten. Es wird geredet." : v >= 5
+          ? "Er zögert. Bis zum Abend ruhen die Waffen, mehr sagt er nicht zu." : "Er hebt den Schild. Vers 63 beginnt.";
+        box.innerHTML = `${bal()}${rk}<p><b>${s}</b></p>`;
+        fertig(t, v >= 9 ? 3 : v >= 5 ? 2 : 1);
+        return;
+      }
+      const r = t.r[i];
+      box.innerHTML = `${bal()}${rk}<p class="frage">${esc(r[0])}</p>`;
+      mix(r[1]).forEach(o => {
+        const b = document.createElement("button");
+        b.className = "opt"; b.textContent = o[0];
+        b.onclick = () => { v = Math.max(0, Math.min(12, v + o[1])); i++; z(`<p><i>${esc(o[2])}</i></p>`); };
+        box.append(b);
+      });
+    };
+    z();
+  },
+  compose(t, box, akt) {
+    box.innerHTML = `<div class="halb"><label>Anvers<input type="text" id="av"></label><span class="zaesur h">|</span>
+<label>Abvers<input type="text" id="bv"></label></div>`;
+    const KL = new Set(("der die das den dem des ein eine einen einem einer und oder aber doch zu zum zur in im an am auf aus bei mit von vom "
+      + "vor nach für ich du er sie es wir ihr mich dich sich mir dir ihm ihn uns euch ist sind war hat nicht kein keine wie wenn dass bis so nur bevor").split(" "));
+    const an = w => {
+      w = w.toLowerCase();
+      if (/^(sch|sp|st)/.test(w)) return w.match(/^(sch|sp|st)/)[0];
+      if (/^[aeiouäöüy]/.test(w)) return "Vokal";
+      if (/^(ph|v|f)/.test(w)) return "f";
+      if (/^(qu|c|k)/.test(w)) return "k";
+      return w[0];
+    };
+    const zaehl = s => {
+      const z = {};
+      (s.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter(w => !KL.has(w.toLowerCase())).forEach(w => { const a = an(w); z[a] = (z[a] || 0) + 1; });
+      return z;
+    };
+    knopf(akt, "Stäbe prüfen", k => {
+      const a = $("#av").value.trim(), b = $("#bv").value.trim();
+      if (!a || !b) return hinweis("Fülle beide Halbverse aus.");
+      const x = zaehl(a), y = zaehl(b);
+      let p = 0, l = "";
+      for (const c in x) if (y[c]) { const q = x[c] >= 2 ? 3 : 2; if (q > p) { p = q; l = c; } }
+      if (!p && ++L.versuch < 3) return hinweis("Noch kein gemeinsamer Anlaut in beiden Halbversen. Tausche ein Wort aus.");
+      k.remove();
+      box.querySelectorAll("input").forEach(i => i.disabled = true);
+      if (p) S.vers = a + " | " + b;
+      fertig(t, p, p ? `<p>Gefundener Stab: <b>${esc(l)}</b>. Ob die Stäbe auch betont sind, hörst du nur beim Lautlesen.</p>` : "");
+    });
+  }
+};
+
+function ende() {
+  const {l, p} = L, m = lmax(l);
+  S.lv[l.n] = {best: Math.max(best(l.n), p)}; save(); stand();
+  const g = geschafft(l.n);
+  const weiter = !g ? '<button class="btn" id="noch">Noch einmal</button>'
+    : l.n < 7 ? `<a class="btn" href="#level-${l.n + 1}">Weiter zu Level ${l.n + 1}</a>` : '<a class="btn" href="#chronik">Zur Chronik</a>';
+  M.innerHTML = `<div class="szene"><p class="ort">Level ${l.n} · ${esc(l.titel)}</p><h1>${g ? "Geschafft" : "Noch nicht ganz"}</h1>
+<p>Du hast ${p} ${p === 1 ? "Ring" : "Ringe"} geholt, möglich waren ohne Bonus ${m}.
+${g ? "" : `Für das nächste Level brauchst du ${noetig(l)}. Du kannst es sofort noch einmal versuchen.`}</p></div>
+<div class="reihe">${weiter}<a class="btn leise" href="#karte">Zum Weg</a></div>`;
+  const n = $("#noch"); if (n) n.onclick = () => vLevel(l.n);
+  window.scrollTo(0, 0);
+}
+
+function vChronik() {
+  if (!S.fig) { location.hash = "#figur"; return; }
+  const w = S.w, mx = Math.max(...w), k = w.filter(x => x === mx).length > 1 ? 3 : w.indexOf(mx), E = D.end[k], f = FIG(S.fig);
+  M.innerHTML = `<h1>Chronik</h1><p>${S.name ? `${esc(S.name)} hat als <b>${esc(f.name)}</b>` : `<b>${esc(f.name)}</b> hat`}
+${D.lev.filter(l => geschafft(l.n)).length} von 7 Levels bestanden und ${ringe()} Ringe gewonnen.</p>
+<div class="szene"><h1 style="font-size:1.6rem">${esc(E[1])}</h1><p>${esc(E[2])}</p></div>
+<h2>Deine Waage</h2><div class="werte">${w.map((x, i) => `<div><span lang="goh">${WERT[i]}</span>
+<span class="bal"><i style="width:${Math.max(0, Math.min(100, x / 10 * 100))}%"></i></span><b>${x}</b></div>`).join("")}</div>
+<h2>Deine Entscheidungen</h2><ul>${D.lev.filter(l => S.wahl[l.n]).map(l => `<li>${esc(l.titel)}: ${esc(S.wahl[l.n].txt)}</li>`).join("") || "<li>Noch keine.</li>"}</ul>
+${S.vers ? `<h2>Dein Vers</h2><p class="lang" style="font-size:1.3rem">${esc(S.vers)}</p>` : ""}
+<h2>Zum Weiterdenken</h2><p>Welche deiner Entscheidungen würdest du heute, mit echten Menschen, genauso treffen? Und wer hätte dir widersprochen?</p>
+<p class="gluck">Weiterhin viel Erfolg!</p>
+<div class="reihe keindruck"><button class="btn" id="dr">Drucken</button><a class="btn leise" href="#karte">Zum Weg</a></div>`;
+  $("#dr").onclick = () => window.print();
+}
+
+const zae = s => esc(s).replace(" | ", '<span class="z"></span>');
+function vText() {
+  M.innerHTML = `<h1>Das Lied</h1><p>Lesetext in der gängigen Verszählung, ð als d wiedergegeben, abgeglichen mit der Wiedergabe der
+Bibliotheca Augustana. Die Übersetzung ist neu und bleibt nah am Wortlaut.</p>
+<div class="rollen"><table class="lied"><thead><tr><th>Vers</th><th>Althochdeutsch</th><th>Neuhochdeutsch</th></tr></thead>
+<tbody>${D.verse.map(v => `<tr><td>${v[0]}</td><td lang="goh">${zae(v[1])}</td><td>${esc(v[2])}</td></tr>`).join("")}</tbody></table></div>
+<h2>Anmerkungen</h2><ul>${D.anm.map(a => `<li><b>${a[0]}</b> ${esc(a[1])}</li>`).join("")}</ul>`;
+}
+const tab = (k, z) => `<div class="rollen"><table><thead><tr>${k.map(x => `<th>${x}</th>`).join("")}</tr></thead>
+<tbody>${z.map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<td lang="goh"><b>${esc(x)}</b></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function vWort() {
+  M.innerHTML = `<h1>Wörter</h1><label>Suchen (althochdeutsch oder deutsch)
+<input type="text" id="su" style="max-width:420px;display:block"></label><div id="li"></div>
+<h2>Falsche Freunde</h2>${tab(["Wort", "bedeutet", "Vorsicht"], D.falsch)}`;
+  const o = s => norm(s).replace(/[êëē]/g, "e").replace(/[îī]/g, "i").replace(/[ôō]/g, "o").replace(/[ûū]/g, "u");
+  const z = () => {
+    const q = o($("#su").value);
+    $("#li").innerHTML = D.woerter.map(([g, w]) => {
+      const r = w.filter(x => !q || o(x.join(" ")).includes(q));
+      return r.length ? `<h2>${g}</h2>` + tab(["Wort", "Form", "Bedeutung", "Hinweis"], r) : "";
+    }).join("") || "<p>Kein Treffer. Versuche es mit weniger Buchstaben.</p>";
+  };
+  $("#su").oninput = z; z();
+}
+function vGram() {
+  M.innerHTML = `<h1>Kurze Grammatik des Althochdeutschen</h1>${D.gram.map(g => `<h2>${g[0]}</h2><div class="rollen">${g[1].join("\n")}</div>`).join("")}`;
+}
+function vQuell() {
+  M.innerHTML = `<h1>Quellen und Filme</h1><ul class="quelle">${D.q.map(q => `<li id="${q[0]}"><small>${q[1]}</small><br>
+<a href="${esc(q[3])}" target="_blank" rel="noopener">${esc(q[2])}</a><br>${esc(q[4])}</li>`).join("")}</ul>
+<p>Das vollständige Literaturverzeichnis mit ISBN steht im Handbuch.</p>`;
+}
+
+function vK(id) {
+  const k = D.k.find(x => x[0] === id);
+  if (!k) { location.hash = "#brett"; return; }
+  const r = k[2] === 1 ? "ein Ring" : "zwei Ringe";
+  M.innerHTML = `<div class="kfrage"><div class="kopfz" style="background:${D.kat[k[1]][0]}"><span>${k[1]} · Stufe ${k[2]}, ${r}</span>
+<span>${+k[0].slice(1)}</span></div><p class="fr">${esc(k[3])}</p><div id="ant"><button class="btn" id="zeig">Lösung zeigen</button></div></div>
+<p style="margin:auto;text-align:center"><a href="#brett">Zur Spielhilfe</a></p>`;
+  $("#zeig").onclick = () => {
+    $("#ant").innerHTML = `<div class="erk"><p class="urteil gut">${esc(k[4])}</p><p>${esc(k[5])}</p>
+<p>Gelöst: ${r}. Nicht gelöst: Der Wurt-Stein rückt ein Feld vor.</p></div>`;
+  };
+}
+
+const BK = KEY + "-brett", BL = () => ({w: 0, t: [["Hiltibrant", 0], ["Hadubrant", 0], ["Diu prût", 0]]});
+let B = BL();
+try { const x = JSON.parse(localStorage.getItem(BK)); if (x && x.t) B = x; } catch (e) {}
+function vBrett() {
+  M.innerHTML = `<h1>Spielhilfe zum Brettspiel</h1><p>Würfel, Faden, Ringzähler und alle 48 Karten. Wer nichts ausgedruckt hat, spielt damit auch ohne Brett.</p>
+<div class="brett"><section><h3>Würfel</h3><div class="wuerfel" id="wz" aria-live="polite">–</div><button class="btn" id="wu">Würfeln</button></section>
+<section><h3>Karte ziehen</h3><div class="reihe">${Object.keys(D.kat).map(k =>
+    `<button class="btn" data-k="${k}" style="background:${D.kat[k][0]}">${k}</button>`).join("")}</div></section>
+<section><h3>Faden des Unheils</h3><div class="faden" id="fa"></div><p id="ft"></p>
+<div class="reihe"><button class="btn" id="fp">Ein Feld vor</button><button class="btn leise" id="fm">Zurück</button></div></section>
+<section><h3>Ringe</h3><div id="te"></div><div class="reihe"><button class="btn leise" id="tp">Spieler dazu</button>
+<button class="btn leise" id="tn">Neues Spiel</button></div></section></div>`;
+  $("#wu").onclick = () => { $("#wz").textContent = 1 + Math.floor(Math.random() * 6); };
+  M.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { location.hash = "#" + mix(D.k.filter(k => k[1] === b.dataset.k))[0][0]; });
+  const z = () => {
+    try { localStorage.setItem(BK, JSON.stringify(B)); } catch (e) {}
+    $("#fa").innerHTML = Array.from({length: 12}, (_, i) => `<i class="${i < B.w ? "an" : ""}"></i>`).join("");
+    $("#ft").textContent = B.w >= 12 ? "Der Faden reißt. Die Speere fliegen, das Spiel endet sofort."
+      : B.w >= 8 ? `${B.w} von 12. Die Heere rücken näher.` : `${B.w} von 12`;
+    $("#te").innerHTML = B.t.map((t, i) => `<div class="team"><input type="text" value="${esc(t[0])}" data-n="${i}" aria-label="Name" maxlength="24">
+<button data-a="-1" data-j="${i}" aria-label="ein Ring weniger">−</button><output>${t[1]}</output>
+<button data-a="1" data-j="${i}" aria-label="ein Ring mehr">+</button></div>`).join("");
+    M.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const t = B.t[+b.dataset.j]; t[1] = Math.max(0, t[1] + (+b.dataset.a)); z(); });
+    M.querySelectorAll("[data-n]").forEach(b => b.onchange = () => { B.t[+b.dataset.n][0] = b.value; z(); });
+  };
+  $("#fp").onclick = () => { B.w = Math.min(12, B.w + 1); z(); };
+  $("#fm").onclick = () => { B.w = Math.max(0, B.w - 1); z(); };
+  $("#tp").onclick = () => { if (B.t.length < 6) { B.t.push([D.fig[B.t.length].name, 0]); z(); } };
+  $("#tn").onclick = () => { B.w = 0; B.t.forEach(t => t[1] = 0); z(); };
+  z();
+}
+
+function route() {
+  const h = location.hash.slice(1) || "start";
+  const v = {start: vStart, figur: vFigur, karte: vKarte, text: vText, woerter: vWort, grammatik: vGram, quellen: vQuell, brett: vBrett, chronik: vChronik};
+  stand(); window.scrollTo(0, 0);
+  if (v[h]) v[h]();
+  else if (/^level-[1-7]$/.test(h)) vLevel(+h.slice(6));
+  else if (/^k\d\d$/.test(h)) vK(h);
+  else if (/^q\d\d$/.test(h)) { vQuell(); const e = document.getElementById(h); if (e) e.scrollIntoView(); }
+  else vStart();
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
