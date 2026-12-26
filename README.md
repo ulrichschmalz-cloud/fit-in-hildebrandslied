@@ -1,4 +1,4 @@
-[README-33.md](https://github.com/user-attachments/files/36876441/README-33.md)
+
 # wêwurt skihit
 
 **Das Hildebrandslied. Ein Spiel zwischen zwei Heeren**
